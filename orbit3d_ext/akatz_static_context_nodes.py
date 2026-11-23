@@ -18,6 +18,7 @@ from __future__ import annotations
 from pathlib import Path
 import json
 import os
+import math
 
 _META_NAME = "loop_static_context.json"
 _KIND = "loop_static_context"
@@ -54,14 +55,46 @@ def _validated_session(cache_session):
     return root, session_id
 
 
-def _persist_fov(cache_session, fov):
+def _validate_camera_distance(value):
+    value = float(value)
+    if not math.isfinite(value) or value < 0:
+        raise ValueError(f"Invalid camera distance: {value}")
+    return value
+
+
+def _read_camera_metadata(cache_session):
+    root, session_id = _validated_session(cache_session)
+    path = root / _META_NAME
+    if not path.is_file():
+        raise RuntimeError(f"Orbit3D static FOV metadata missing: {path}")
+    meta = json.loads(path.read_text(encoding="utf-8"))
+    if meta.get("orbit3d_cache_type") != _META_KIND or int(meta.get("version", -1)) != 1:
+        raise RuntimeError(f"Invalid Orbit3D static camera metadata schema: {path}")
+    if str(meta.get("session_id", "")) != session_id:
+        raise RuntimeError("Orbit3D static camera metadata/session mismatch")
+    fov = float(meta["fov"])
+    if not math.isfinite(fov) or not 0 < fov < 180:
+        raise ValueError(f"Invalid cached FOV: {fov}")
+    # v1 caches made before this patch intentionally retain bbox_auto.
+    return fov, _validate_camera_distance(meta.get("camera_distance", 0.0))
+
+
+def _persist_fov(cache_session, fov, camera_distance=0.0):
     root, session_id = _validated_session(cache_session)
     fov_value = float(fov)
+    if not math.isfinite(fov_value) or not 0 < fov_value < 180:
+        raise ValueError(f"Invalid FOV: {fov_value}")
+    distance_value = _validate_camera_distance(camera_distance)
+    if (root / _META_NAME).exists() and (root / "spill" / "Unified").is_dir():
+        old_fov, old_distance = _read_camera_metadata(cache_session)
+        if old_fov != fov_value or old_distance != distance_value:
+            raise RuntimeError("Cannot change camera calibration of an existing Unified spill; create a new cache session")
     meta = {
         "orbit3d_cache_type": _META_KIND,
         "version": 1,
         "session_id": session_id,
         "fov": fov_value,
+        "camera_distance": distance_value,
     }
     path = root / _META_NAME
     tmp = root / f".{_META_NAME}.{os.getpid()}.tmp"
@@ -90,6 +123,8 @@ class Orbit3DStaticLoopContextPack:
             "depth_model": ("MARIGOLDV2_MODEL",),
             "depth_vae": ("VAE",),
             "cache_session": ("ORBIT3D_CACHE_SESSION",),
+        }, "optional": {
+            "camera_distance": ("FLOAT", {"default": 0.0, "forceInput": True}),
         }}
 
     RETURN_TYPES = ("ORBIT3D_LOOP_STATIC_CONTEXT",)
@@ -100,9 +135,10 @@ class Orbit3DStaticLoopContextPack:
     def run(
         self, background, canvas, x, y, diffuse, whole_mask, width, height,
         black, moge_model, fov, normal_model, normal_vae, depth_model,
-        depth_vae, cache_session,
+        depth_vae, cache_session, camera_distance=0.0,
     ):
-        fov_value = _persist_fov(cache_session, fov)
+        distance_value = _validate_camera_distance(camera_distance)
+        fov_value = _persist_fov(cache_session, fov, distance_value)
         context = {
             "orbit3d_cache_type": _KIND,
             "version": 1,
@@ -118,6 +154,7 @@ class Orbit3DStaticLoopContextPack:
             "black": black,
             "moge_model": moge_model,
             "fov": fov_value,
+            "camera_distance": distance_value,
             "normal_model": normal_model,
             "normal_vae": normal_vae,
             "depth_model": depth_model,
@@ -126,7 +163,7 @@ class Orbit3DStaticLoopContextPack:
         }
         print(
             "[Orbit3D Static Context] packed once; "
-            f"fov={fov_value:.6f}; tensors/models copied=0; session={cache_session.get('session_id')}",
+            f"fov={fov_value:.6f}; distance={distance_value:.8f}; tensors/models copied=0; session={cache_session.get('session_id')}",
             flush=True,
         )
         return (context,)
@@ -141,13 +178,13 @@ class Orbit3DStaticLoopContextUnpack:
     RETURN_TYPES = (
         "IMAGE", "IMAGE", "INT", "INT", "IMAGE", "MASK", "INT", "INT",
         "IMAGE", "MOGE_MODEL", "FLOAT", "MARIGOLDV2_MODEL", "VAE",
-        "MARIGOLDV2_MODEL", "VAE", "ORBIT3D_CACHE_SESSION",
+        "MARIGOLDV2_MODEL", "VAE", "ORBIT3D_CACHE_SESSION", "FLOAT",
     )
     RETURN_NAMES = (
         "background", "canvas", "x", "y", "diffuse", "whole_mask",
         "width", "height", "black", "moge_model", "fov",
         "normal_model", "normal_vae", "depth_model", "depth_vae",
-        "cache_session",
+        "cache_session", "camera_distance",
     )
     FUNCTION = "run"
     CATEGORY = "Orbit to 3D/Cache"
@@ -164,7 +201,7 @@ class Orbit3DStaticLoopContextUnpack:
         missing = [k for k in required if k not in context]
         if missing:
             raise ValueError(f"Orbit3D static loop context missing fields: {missing}")
-        return tuple(context[k] for k in required)
+        return tuple(context[k] for k in required) + (_validate_camera_distance(context.get("camera_distance", 0.0)),)
 
 
 class Orbit3DStaticLoopFOVFromSession:

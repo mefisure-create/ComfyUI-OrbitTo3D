@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import torch
 
-from .image_mmap_nodes import Orbit3DImageBatchSpillMMap
+from .image_mmap_nodes import Orbit3DImageBatchSpillMMap, _VIEW_FOV_ATTR
 from .image_spill_nodes import _GIB
 
 
@@ -34,6 +34,7 @@ class Orbit3DImageBatchSpillMMapIndexed(Orbit3DImageBatchSpillMMap):
         unique_id=None,
         prompt=None,
         execution_list=None,
+        fov=None,
     ):
         first_image, mmap_batch, report = super().run(
             images,
@@ -41,6 +42,7 @@ class Orbit3DImageBatchSpillMMapIndexed(Orbit3DImageBatchSpillMMap):
             unique_id=unique_id,
             prompt=prompt,
             execution_list=execution_list,
+            fov=fov,
         )
         view_count = int(mmap_batch.shape[0])
         if view_count < 1:
@@ -72,8 +74,8 @@ class Orbit3DMMapImageAtIndex:
             }
         }
 
-    RETURN_TYPES = ("IMAGE",)
-    RETURN_NAMES = ("image",)
+    RETURN_TYPES = ("IMAGE", "FLOAT")
+    RETURN_NAMES = ("image", "fov")
     FUNCTION = "run"
     CATEGORY = "Orbit to 3D/Cache"
 
@@ -95,6 +97,16 @@ class Orbit3DMMapImageAtIndex:
         view_count = int(image.shape[0])
         if i < 0 or i >= view_count:
             raise IndexError(f"MMap view index {i} out of range 0..{view_count - 1}")
+
+        # Read metadata from the original parent, not from its sliced view.
+        # 0.0 is the native MoGe auto-FOV sentinel when no metadata was supplied.
+        view_fovs = getattr(image, _VIEW_FOV_ATTR, None)
+        if view_fovs is None:
+            fov = 0.0
+        else:
+            if not isinstance(view_fovs, tuple) or len(view_fovs) != view_count:
+                raise RuntimeError("VSR mmap FOV metadata/view count mismatch")
+            fov = float(view_fovs[i])
 
         storage = image.untyped_storage()
         storage_ptr = int(storage.data_ptr())
@@ -125,11 +137,12 @@ class Orbit3DMMapImageAtIndex:
             print(
                 "[Orbit3D VSR MMap Index] "
                 f"index={i}/{view_count - 1}; storage_offset={item.storage_offset()}; "
-                "shared_storage=yes; copies=0",
+                f"shared_storage=yes; copies=0; "
+                f"fov={fov:.6f} ({'per-view' if view_fovs is not None else 'not supplied'})",
                 flush=True,
             )
 
-        return (item,)
+        return (item, fov)
 
 
 NODE_CLASS_MAPPINGS = {

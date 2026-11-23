@@ -21,6 +21,7 @@ from .unified_cache_nodes import (
     Orbit3DCleanupCacheSession as _CleanupCacheSession,
     Orbit3DUnifiedViewPayload as _UnifiedViewPayload,
     Orbit3DUnifiedCachePrepare as _UnifiedCachePrepare,
+    _orbit3d_unified_item_nodes,
 )
 from .generic_cache_nodes import (
     Orbit3DGenericCacheSpill as _GenericCacheSpill,
@@ -34,6 +35,7 @@ from .akatz_static_context_nodes import (
     Orbit3DStaticLoopContextPack as _StaticLoopContextPack,
     Orbit3DStaticLoopContextUnpack as _StaticLoopContextUnpack,
     Orbit3DStaticLoopFOVFromSession as _StaticLoopFOVFromSession,
+    _read_camera_metadata, _validate_camera_distance, _validated_session, _META_NAME,
 )
 
 
@@ -94,7 +96,8 @@ class Orbit3DUnifiedViewSpill:
                 "depth_map": ("IMAGE",),
                 "image": ("IMAGE",),
                 "mask": ("MASK",),
-            }
+            },
+            "optional": {"camera_distance": ("FLOAT", {"forceInput": True})},
         }
 
     RETURN_TYPES = ("ORBIT3D_CACHE_REF", "STRING")
@@ -111,7 +114,16 @@ class Orbit3DUnifiedViewSpill:
         depth_map,
         image,
         mask,
+        camera_distance=None,
     ):
+        root, _ = _validated_session(cache_session)
+        distance = None
+        if (root / _META_NAME).is_file():
+            _, distance = _read_camera_metadata(cache_session)
+            if camera_distance is not None and _validate_camera_distance(camera_distance) != distance:
+                raise RuntimeError("Spill camera_distance does not match packed session metadata")
+        elif camera_distance is not None:
+            raise RuntimeError("Spill camera_distance requires Pack Loop Context camera metadata")
         payload, = _UnifiedViewPayload().run(
             moge_geometry=moge_geometry,
             normal_map=normal_map,
@@ -119,13 +131,36 @@ class Orbit3DUnifiedViewSpill:
             image=image,
             mask=mask,
         )
-        return _GenericCacheSpill().run(
+        if distance is not None:
+            # A scalar in item.json, not another tensor or copy of geometry.
+            payload["camera_distance"] = distance
+        ref, report = _GenericCacheSpill().run(
             cache_session=cache_session,
             iteration_index=iteration_index,
             stream="Unified",
             value_1=payload,
             verify_roundtrip=False,
         )
+        if distance is not None:
+            ref["camera_distance"] = distance
+        return ref, report
+
+
+def _check_manifest_distance(cache_manifest, cache_session):
+    _, distance = _read_camera_metadata(cache_session)
+    for ref in cache_manifest.get("items", []):
+        # Old caches have no scalar in either ref or payload, and mean auto.
+        if "camera_distance" not in ref:
+            if distance != 0.0:
+                raise RuntimeError("Explicit camera distance missing from Unified item ref")
+            continue
+        if _validate_camera_distance(ref["camera_distance"]) != distance:
+            raise RuntimeError("Unified item ref/session camera distance mismatch")
+        _, _, fields, _ = _orbit3d_unified_item_nodes(ref)
+        node = fields.get("camera_distance")
+        if not isinstance(node, dict) or node.get("kind") != "scalar" or _validate_camera_distance(node.get("value")) != distance:
+            raise RuntimeError("Unified item payload/session camera distance mismatch")
+    return distance
 
 
 class Orbit3DUnifiedCacheFinalize:
@@ -153,6 +188,11 @@ class Orbit3DUnifiedCacheFinalize:
                 "with (report, cache_manifest) outputs"
             )
         report, cache_manifest = result
+        root = Path(cache_manifest["root"])
+        if (root / _META_NAME).is_file():
+            import json
+            session = json.loads((root / "session.json").read_text(encoding="utf-8"))
+            _check_manifest_distance(cache_manifest, session)
         release_report, = _ReleaseCPUMemory().run(
             after=report,
             python_gc=True,
@@ -392,6 +432,7 @@ class Orbit3DMultiViewCacheOpen:
         "ORBIT3D_CACHE_SESSION",
         "FLOAT",
         "STRING",
+        "FLOAT",
     )
     RETURN_NAMES = (
         "view_cache",
@@ -400,6 +441,7 @@ class Orbit3DMultiViewCacheOpen:
         "cache_session",
         "fov",
         "report",
+        "camera_distance",
     )
     FUNCTION = "run"
     CATEGORY = "Orbit to 3D/Cache"
@@ -417,6 +459,9 @@ class Orbit3DMultiViewCacheOpen:
             snapshot_persistent=False,  # Read-only open: do not duplicate archive.
         )
         fov, = _StaticLoopFOVFromSession().run(cache_session)
+        distance = _check_manifest_distance(cache_manifest, cache_session)
+        report = f"{report}; camera_distance={distance:.8f} (0 = bbox auto)"
+        print(f"[Orbit3D Cache] restored camera_distance={distance:.8f}", flush=True)
         return (
             view_cache,
             moge_cache,
@@ -424,6 +469,7 @@ class Orbit3DMultiViewCacheOpen:
             cache_session,
             fov,
             report,
+            distance,
         )
 
 

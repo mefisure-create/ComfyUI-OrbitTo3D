@@ -12,6 +12,8 @@ import statistics
 
 import torch
 
+from .silhouette_distance import compact_mask, estimate_distance
+
 
 def _parse_azimuths(text: str) -> list[float]:
     s = str(text).strip()
@@ -99,16 +101,24 @@ class Orbit3DAxisBBoxCanvas:
             "opposite_tolerance_deg": ("FLOAT", {"default": 1.0, "min": 0.01, "max": 20.0, "step": 0.1}),
             "canvas_alignment": (["32", "16", "8", "1"], {"default": "32"}),
             "correct_canvas_fov": ("BOOLEAN", {"default": True}),
+            "distance_mode": (["bbox_auto", "audit_only", "silhouette_hull"], {"default": "bbox_auto"}),
+            "canonical_extent": ("FLOAT", {"default": 0.98, "min": 0.1, "max": 1.0, "step": 0.01}),
+            "mesh_scale": ("FLOAT", {"default": 1.0, "min": 0.1, "max": 9.9, "step": 0.1}),
+            "hull_resolution": (["64", "128", "256"], {"default": "128"}),
+        }, "optional": {
+            "camera_calibration": ("STRING", {"forceInput": True}),
         }}
 
-    RETURN_TYPES = ("INT", "INT", "INT", "FLOAT", "FLOAT", "STRING", "FLOAT")
-    RETURN_NAMES = ("canvas_size", "x_offset", "y_offset", "axis_x_px", "axis_delta_px", "report", "canvas_fov_deg")
+    RETURN_TYPES = ("INT", "INT", "INT", "FLOAT", "FLOAT", "STRING", "FLOAT", "FLOAT", "STRING")
+    RETURN_NAMES = ("canvas_size", "x_offset", "y_offset", "axis_x_px", "axis_delta_px", "report", "canvas_fov_deg", "camera_distance", "distance_report")
     FUNCTION = "run"
     CATEGORY = "Orbit to 3D/Views"
 
     @torch.inference_mode()
     def run(self, images, azimuths, fov_deg, mode="bbox_opposite_pairs", alpha_threshold=0.5,
-            opposite_tolerance_deg=1.0, canvas_alignment="32", correct_canvas_fov=True):
+            opposite_tolerance_deg=1.0, canvas_alignment="32", correct_canvas_fov=True,
+            distance_mode="bbox_auto", canonical_extent=0.98, mesh_scale=1.0,
+            hull_resolution="128", camera_calibration=None):
         if not isinstance(images, torch.Tensor) or images.ndim != 4:
             raise TypeError("Expected IMAGE tensor [V,H,W,C] from Orbit3DVSRBatchCache.mmap_batch")
         if images.device.type != "cpu" or images.dtype != torch.float32:
@@ -127,6 +137,14 @@ class Orbit3DAxisBBoxCanvas:
         bboxes = []
         pairs = []
         pair_centers = []
+        if distance_mode not in ("bbox_auto", "audit_only", "silhouette_hull"):
+            raise ValueError(f"Unknown distance mode: {distance_mode}")
+        calibrate = distance_mode != "bbox_auto"
+        compact = []
+        clipped_views = 0
+        max_bbox_extent_px = 0
+        if calibrate and channels != 4:
+            raise ValueError("Distance calibration requires RGBA masks")
 
         if not legacy:
             if channels != 4:
@@ -145,6 +163,12 @@ class Orbit3DAxisBBoxCanvas:
                     raise RuntimeError(f"Empty alpha mask for VSR view {i}")
                 left, right = int(cols[0]), int(cols[-1])
                 bboxes.append((left, right))
+                if calibrate:
+                    rows = foreground.any(dim=1).nonzero(as_tuple=True)[0]
+                    clipped_views += int(left == 0 or right == width-1 or int(rows[0]) == 0 or int(rows[-1]) == height-1)
+                    max_bbox_extent_px = max(max_bbox_extent_px, right-left+1, int(rows[-1])-int(rows[0])+1)
+                    compact.append(compact_mask(foreground))
+                    del rows
                 del alpha, foreground, cols
 
             pairs = _find_opposite_pairs(angles, float(opposite_tolerance_deg))
@@ -158,6 +182,20 @@ class Orbit3DAxisBBoxCanvas:
                 lj, rj = bboxes[j]
                 pair_centers.append(((li + ri) / 2.0 + (lj + rj) / 2.0) / 2.0)
             axis_x = float(statistics.median(pair_centers))
+
+        if legacy and calibrate:
+            # Preserve legacy axis/padding; read masks only for the new solver.
+            for i in range(views):
+                foreground = images[i, :, :, 3] > float(alpha_threshold)
+                if not foreground.any():
+                    raise RuntimeError(f"Empty alpha mask for VSR view {i}")
+                clipped_views += int(bool(foreground[0].any() or foreground[-1].any() or foreground[:,0].any() or foreground[:,-1].any()))
+                rows = foreground.any(dim=1).nonzero(as_tuple=True)[0]
+                cols = foreground.any(dim=0).nonzero(as_tuple=True)[0]
+                max_bbox_extent_px = max(max_bbox_extent_px, int(cols[-1])-int(cols[0])+1, int(rows[-1])-int(rows[0])+1)
+                del rows, cols
+                compact.append(compact_mask(foreground))
+                del foreground
 
         side, x, y = _canvas_coordinates(width, height, axis_x, align, legacy)
         delta = float(axis_x - width / 2.0)
@@ -198,6 +236,42 @@ class Orbit3DAxisBBoxCanvas:
                 "perspective, nonrigid pose, mask errors or mismatched view angles may bias it."
             ),
         }
+        distance = 0.0
+        distance_report = {"mode": distance_mode, "candidate_distance": None, "accepted": False}
+        if calibrate:
+            if side > base_side and not correct_canvas_fov:
+                distance_report["warnings"] = ["Canvas expanded without FOV correction; refusing explicit distance"]
+            else:
+                distance_report = estimate_distance(
+                    compact, angles, width, height, side, x, y, canvas_fov,
+                    canonical_extent=float(canonical_extent), mesh_scale=float(mesh_scale),
+                    resolution=int(hull_resolution), clipped_views=clipped_views,
+                )
+                distance_report["mode"] = distance_mode
+                if distance_mode == "silhouette_hull" and distance_report["accepted"]:
+                    distance = float(distance_report["candidate_distance"])
+            del compact
+            if max_bbox_extent_px > 0:
+                distance_report["bbox_reference_same_alpha_threshold"] = float(
+                    side / (2 * math.tan(math.radians(canvas_fov)/2) * float(mesh_scale) * max_bbox_extent_px))
+                distance_report["bbox_reference_note"] = "Diagnostic using Axis alpha threshold; actual MultiView auto uses alpha > 0.8"
+            # VGGT's arbitrary-gauge radius is diagnostic only. Use the same
+            # ideal yaw-only rig as MultiView Config for the actual solver.
+            if camera_calibration:
+                try:
+                    vg = json.loads(camera_calibration)
+                    coarse = vg.get("coarse", {})
+                    distance_report["vggt_diagnostic"] = {
+                        k: coarse.get(k) for k in (
+                            "orbit_radius", "orbit_radius_cv", "plane_flatness_s3_over_s2",
+                            "span_raw_deg", "monotonic_ratio_tolerance_2deg")
+                    }
+                    distance_report["vggt_diagnostic"]["warnings"] = vg.get("warnings", [])
+                except (ValueError, TypeError, AttributeError):
+                    distance_report["vggt_diagnostic"] = {"warning": "unreadable VGGT report"}
+        distance_report["output_distance"] = distance
+        report["distance_calibration"] = distance_report
         print("[Orbit3D Axis BBox Canvas] " + json.dumps(report, ensure_ascii=False), flush=True)
         return (int(side), int(x), int(y), float(axis_x), float(delta),
-                json.dumps(report, ensure_ascii=False, indent=2), float(canvas_fov))
+                json.dumps(report, ensure_ascii=False, indent=2), float(canvas_fov),
+                distance, json.dumps(distance_report, ensure_ascii=False, indent=2))

@@ -490,6 +490,28 @@ def _orbit_summary(frames, orbit, targets):
     }
 
 
+def _selected_camera_calibration(match, orbit, fov_stats, clockwise):
+    """Calibration for the exact selected sample, not a nearby target sample."""
+    idx = int(match["sample_index"])
+    fx = fov_stats["per_view_fov_x_deg"][idx]
+    fy = fov_stats["per_view_fov_y_deg"][idx]
+    valid = all(v is not None and math.isfinite(float(v)) and 0.0 < float(v) < 180.0
+                for v in (fx, fy))
+    raw = float(orbit["rel_deg"][idx])
+    # The orbit is normalized to increasing temporal progression. Convert
+    # back to the objective clockwise-positive convention of target_angles.
+    yaw = (raw if clockwise == 1 else -raw) % 360.0
+    return {
+        "source_frame": int(match["source_frame"]),
+        "sample_index": idx,
+        "estimated_yaw_deg": float(yaw),
+        "raw_temporal_yaw_deg": raw,
+        "fov_x_deg": fx,
+        "fov_y_deg": fy,
+        "fov_square_deg": max(float(fx), float(fy)) if valid else None,
+    }
+
+
 class VGGTTurntableFourViewsNative:
     @classmethod
     def INPUT_TYPES(cls):
@@ -520,8 +542,9 @@ class VGGTTurntableFourViewsNative:
             }
         }
 
-    RETURN_TYPES = ("STRING", "STRING", "FLOAT", "FLOAT", "FLOAT", "STRING")
-    RETURN_NAMES = ("frames", "report", "fov_x_deg", "fov_y_deg", "axis_x_input_px", "axis_diagnostic")
+    RETURN_TYPES = ("STRING", "STRING", "FLOAT", "FLOAT", "FLOAT", "STRING", "STRING", "STRING")
+    RETURN_NAMES = ("frames", "report", "fov_x_deg", "fov_y_deg", "axis_x_input_px", "axis_diagnostic",
+                    "per_view_fov", "estimated_yaw_deg")
     FUNCTION = "run"
     CATEGORY = "Frame Tools/Angular Search"
 
@@ -716,6 +739,7 @@ class VGGTTurntableFourViewsNative:
         # Fill exact reference-angle matches now; all other targets are refined in
         # groups of at most three so large angle lists do not create a huge batch.
         final_matches = [None] * len(targets)
+        selected_calibration = [None] * len(targets)
         for i, lookup_t in enumerate(lookup_targets):
             if abs(float(lookup_t)) <= 1e-9:
                 final_matches[i] = {
@@ -724,6 +748,9 @@ class VGGTTurntableFourViewsNative:
                     "angle_deg": 0.0,
                     "error_deg": 0.0,
                 }
+                selected_calibration[i] = _selected_camera_calibration(
+                    final_matches[i], c_orbit, c_fov, clockwise
+                )
 
         refined_groups_report = []
         refined_orbits = []
@@ -759,6 +786,9 @@ class VGGTTurntableFourViewsNative:
             ]
             for target_index, match in zip(group_indices, group_matches):
                 final_matches[target_index] = match
+                selected_calibration[target_index] = _selected_camera_calibration(
+                    match, r_orbit, r_fov, clockwise
+                )
 
             refined_orbits.append(r_orbit)
             refined_fovs.append(r_fov)
@@ -781,6 +811,10 @@ class VGGTTurntableFourViewsNative:
             raise RuntimeError("Internal error: not all requested target angles were resolved")
 
         selected_frames = [int(match["source_frame"]) for match in final_matches]
+        if any(row is None for row in selected_calibration):
+            raise RuntimeError("Internal error: selected camera calibration is incomplete")
+        per_view_fov = [row["fov_square_deg"] for row in selected_calibration]
+        estimated_yaw = [row["estimated_yaw_deg"] for row in selected_calibration]
         warnings = []
         if c_orbit["monotonic_ratio"] < 0.95:
             warnings.append("coarse trajectory is not sufficiently monotonic")
@@ -873,6 +907,9 @@ class VGGTTurntableFourViewsNative:
             "target_angles_deg": [float(t) for t in targets],
             "lookup_angles_deg": [float(t) for t in lookup_targets],
             "selected_frames": selected_frames,
+            "selected_camera_calibration": selected_calibration,
+            "per_view_fov_deg": per_view_fov,
+            "estimated_yaw_deg": estimated_yaw,
             "selected": [
                 {
                     "target_deg": float(requested_t),
@@ -945,6 +982,8 @@ class VGGTTurntableFourViewsNative:
             frames, report,
             selected_fov_x, selected_fov_y,
             axis_x_input_px, axis_report_text,
+            json.dumps(per_view_fov, allow_nan=False),
+            json.dumps(estimated_yaw, allow_nan=False),
         )
 
 

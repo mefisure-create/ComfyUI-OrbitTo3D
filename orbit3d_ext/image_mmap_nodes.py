@@ -16,6 +16,7 @@ changed.
 from __future__ import annotations
 
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -33,6 +34,27 @@ from .image_spill_nodes import (
 )
 
 _CACHE_VERSION = 1
+_VIEW_FOV_ATTR = "orbit3d_view_fovs"
+
+
+def _parse_view_fovs(fov, view_count):
+    """One optional JSON array in VSR batch order; never an execution list."""
+    if fov is None or (isinstance(fov, str) and not fov.strip()):
+        return None
+    if not isinstance(fov, str):
+        raise TypeError("VSR fov must be a JSON STRING array")
+    values = json.loads(fov)
+    if not isinstance(values, list) or len(values) != view_count:
+        raise ValueError(f"VSR fov must contain exactly {view_count} values")
+    out = []
+    for i, v in enumerate(values):
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            raise ValueError(f"VSR fov[{i}] must be a number, got {v!r}")
+        v = float(v)
+        if not math.isfinite(v) or not 0.0 < v <= 170.0:
+            raise ValueError(f"VSR fov[{i}] must be finite and in (0,170], got {v}")
+        out.append(v)
+    return tuple(out)
 
 
 def _rss_snapshot():
@@ -65,6 +87,9 @@ class Orbit3DImageBatchSpillMMap:
                 "images": ("IMAGE",),
                 "cache_session": ("ORBIT3D_CACHE_SESSION",),
             },
+            "optional": {
+                "fov": ("STRING", {"forceInput": True, "default": ""}),
+            },
             "hidden": {
                 "unique_id": "UNIQUE_ID",
                 "prompt": "PROMPT",
@@ -84,6 +109,7 @@ class Orbit3DImageBatchSpillMMap:
         unique_id=None,
         prompt=None,
         execution_list=None,
+        fov=None,
     ):
         if not torch.is_tensor(images):
             raise TypeError(f"images must be torch.Tensor, got {type(images).__name__}")
@@ -109,6 +135,8 @@ class Orbit3DImageBatchSpillMMap:
         root, session_id = _validate_session(cache_session)
 
         view_count = int(images.shape[0])
+        # Validate before any spill, cache eviction or destructive release.
+        view_fovs = _parse_view_fovs(fov, view_count)
         batch_shape = tuple(int(x) for x in images.shape)
         numel = int(images.numel())
         expected_bytes = int(numel * images.element_size())
@@ -198,6 +226,11 @@ class Orbit3DImageBatchSpillMMap:
                 "file_size": actual_bytes,
                 "order": "batch index 0..V-1 exactly",
             }
+            if view_fovs is not None:
+                manifest["per_view_fov_deg"] = list(view_fovs)
+                # Attach to the exact parent tensor carried by akatz value1.
+                # This does not change its type, shape, storage or data.
+                setattr(mmap_batch, _VIEW_FOV_ATTR, view_fovs)
             manifest_path.write_text(
                 json.dumps(manifest, indent=2, sort_keys=True),
                 encoding="utf-8",

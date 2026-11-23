@@ -1,0 +1,283 @@
+diff --git a/orbit3d_ext/vggt_nodes.py b/orbit3d_ext/vggt_nodes.py
+--- a/orbit3d_ext/vggt_nodes.py
++++ b/orbit3d_ext/vggt_nodes.py
+@@ -490,7 +490,29 @@
+     }
+ 
+ 
+-class VGGTTurntableFourViewsNative:
++def _selected_camera_calibration(match, orbit, fov_stats, clockwise):
++    """Calibration for the exact selected sample, not a nearby target sample."""
++    idx = int(match["sample_index"])
++    fx = fov_stats["per_view_fov_x_deg"][idx]
++    fy = fov_stats["per_view_fov_y_deg"][idx]
++    valid = all(v is not None and math.isfinite(float(v)) and 0.0 < float(v) < 180.0
++                for v in (fx, fy))
++    raw = float(orbit["rel_deg"][idx])
++    # The orbit is normalized to increasing temporal progression. Convert
++    # back to the objective clockwise-positive convention of target_angles.
++    yaw = (raw if clockwise == 1 else -raw) % 360.0
++    return {
++        "source_frame": int(match["source_frame"]),
++        "sample_index": idx,
++        "estimated_yaw_deg": float(yaw),
++        "raw_temporal_yaw_deg": raw,
++        "fov_x_deg": fx,
++        "fov_y_deg": fy,
++        "fov_square_deg": max(float(fx), float(fy)) if valid else None,
++    }
++
++
++class VGGTTurntableFourViewsNative:
+     @classmethod
+     def INPUT_TYPES(cls):
+         return {
+@@ -520,8 +542,9 @@
+             }
+         }
+ 
+-    RETURN_TYPES = ("STRING", "STRING", "FLOAT", "FLOAT", "FLOAT", "STRING")
+-    RETURN_NAMES = ("frames", "report", "fov_x_deg", "fov_y_deg", "axis_x_input_px", "axis_diagnostic")
++    RETURN_TYPES = ("STRING", "STRING", "FLOAT", "FLOAT", "FLOAT", "STRING", "STRING", "STRING")
++    RETURN_NAMES = ("frames", "report", "fov_x_deg", "fov_y_deg", "axis_x_input_px", "axis_diagnostic",
++                    "per_view_fov", "estimated_yaw_deg")
+     FUNCTION = "run"
+     CATEGORY = "Frame Tools/Angular Search"
+ 
+@@ -715,17 +738,21 @@
+ 
+         # Fill exact reference-angle matches now; all other targets are refined in
+         # groups of at most three so large angle lists do not create a huge batch.
+         final_matches = [None] * len(targets)
++        selected_calibration = [None] * len(targets)
+         for i, lookup_t in enumerate(lookup_targets):
+             if abs(float(lookup_t)) <= 1e-9:
+                 final_matches[i] = {
+                     "source_frame": 0,
+                     "sample_index": 0,
+                     "angle_deg": 0.0,
+                     "error_deg": 0.0,
+                 }
++                selected_calibration[i] = _selected_camera_calibration(
++                    final_matches[i], c_orbit, c_fov, clockwise
++                )
+ 
+         refined_groups_report = []
+         refined_orbits = []
+         refined_fovs = []
+         refined_peaks = []
+@@ -757,8 +784,11 @@
+                 _nearest(r_frames, r_orbit["iso_deg"], t)
+                 for t in group_lookup_targets
+             ]
+             for target_index, match in zip(group_indices, group_matches):
+                 final_matches[target_index] = match
++                selected_calibration[target_index] = _selected_camera_calibration(
++                    match, r_orbit, r_fov, clockwise
++                )
+ 
+             refined_orbits.append(r_orbit)
+             refined_fovs.append(r_fov)
+@@ -780,8 +810,12 @@
+         if any(match is None for match in final_matches):
+             raise RuntimeError("Internal error: not all requested target angles were resolved")
+ 
+         selected_frames = [int(match["source_frame"]) for match in final_matches]
++        if any(row is None for row in selected_calibration):
++            raise RuntimeError("Internal error: selected camera calibration is incomplete")
++        per_view_fov = [row["fov_square_deg"] for row in selected_calibration]
++        estimated_yaw = [row["estimated_yaw_deg"] for row in selected_calibration]
+         warnings = []
+         if c_orbit["monotonic_ratio"] < 0.95:
+             warnings.append("coarse trajectory is not sufficiently monotonic")
+         if not (330.0 <= c_orbit["span_raw_deg"] <= 390.0):
+@@ -872,8 +906,11 @@
+             "angle_convention": "object_clockwise_positive",
+             "target_angles_deg": [float(t) for t in targets],
+             "lookup_angles_deg": [float(t) for t in lookup_targets],
+             "selected_frames": selected_frames,
++            "selected_camera_calibration": selected_calibration,
++            "per_view_fov_deg": per_view_fov,
++            "estimated_yaw_deg": estimated_yaw,
+             "selected": [
+                 {
+                     "target_deg": float(requested_t),
+                     "lookup_deg": float(lookup_t),
+@@ -944,8 +981,10 @@
+         return (
+             frames, report,
+             selected_fov_x, selected_fov_y,
+             axis_x_input_px, axis_report_text,
++            json.dumps(per_view_fov, allow_nan=False),
++            json.dumps(estimated_yaw, allow_nan=False),
+         )
+ 
+ 
+ NODE_CLASS_MAPPINGS = {
+diff --git a/orbit3d_ext/image_mmap_nodes.py b/orbit3d_ext/image_mmap_nodes.py
+--- a/orbit3d_ext/image_mmap_nodes.py
++++ b/orbit3d_ext/image_mmap_nodes.py
+@@ -15,8 +15,9 @@
+ """
+ from __future__ import annotations
+ 
+ import json
++import math
+ import os
+ from pathlib import Path
+ import shutil
+ 
+@@ -32,10 +33,31 @@
+     _validate_session,
+ )
+ 
+ _CACHE_VERSION = 1
++_VIEW_FOV_ATTR = "orbit3d_view_fovs"
++
++
++def _parse_view_fovs(fov, view_count):
++    """One optional JSON array in VSR batch order; never an execution list."""
++    if fov is None or (isinstance(fov, str) and not fov.strip()):
++        return None
++    if not isinstance(fov, str):
++        raise TypeError("VSR fov must be a JSON STRING array")
++    values = json.loads(fov)
++    if not isinstance(values, list) or len(values) != view_count:
++        raise ValueError(f"VSR fov must contain exactly {view_count} values")
++    out = []
++    for i, v in enumerate(values):
++        if isinstance(v, bool) or not isinstance(v, (int, float)):
++            raise ValueError(f"VSR fov[{i}] must be a number, got {v!r}")
++        v = float(v)
++        if not math.isfinite(v) or not 0.0 < v <= 170.0:
++            raise ValueError(f"VSR fov[{i}] must be finite and in (0,170], got {v}")
++        out.append(v)
++    return tuple(out)
+ 
+ 
+ def _rss_snapshot():
+     status = _read_kb_file("/proc/self/status")
+     return {
+         "VmRSS": status.get("VmRSS"),
+@@ -63,9 +85,12 @@
+         return {
+             "required": {
+                 "images": ("IMAGE",),
+                 "cache_session": ("ORBIT3D_CACHE_SESSION",),
+             },
++            "optional": {
++                "fov": ("STRING", {"forceInput": True, "default": ""}),
++            },
+             "hidden": {
+                 "unique_id": "UNIQUE_ID",
+                 "prompt": "PROMPT",
+                 "execution_list": "EXECUTION_LIST",
+@@ -83,9 +108,10 @@
+         cache_session,
+         unique_id=None,
+         prompt=None,
+         execution_list=None,
++        fov=None,
+     ):
+         if not torch.is_tensor(images):
+             raise TypeError(f"images must be torch.Tensor, got {type(images).__name__}")
+         if images.ndim != 4:
+             raise ValueError(f"Expected IMAGE batch [V,H,W,C], got {tuple(images.shape)}")
+@@ -108,8 +134,10 @@
+         )
+         root, session_id = _validate_session(cache_session)
+ 
+         view_count = int(images.shape[0])
++        # Validate before any spill, cache eviction or destructive release.
++        view_fovs = _parse_view_fovs(fov, view_count)
+         batch_shape = tuple(int(x) for x in images.shape)
+         numel = int(images.numel())
+         expected_bytes = int(numel * images.element_size())
+         original_storage_bytes = int(images.untyped_storage().nbytes())
+@@ -198,8 +226,13 @@
+                 "file_size": actual_bytes,
+                 "order": "batch index 0..V-1 exactly",
+             }
++            if view_fovs is not None:
++                manifest["per_view_fov_deg"] = list(view_fovs)
++                # Attach to the exact parent tensor carried by akatz value1.
++                # This does not change its type, shape, storage or data.
++                setattr(mmap_batch, _VIEW_FOV_ATTR, view_fovs)
+             manifest_path.write_text(
+                 json.dumps(manifest, indent=2, sort_keys=True),
+                 encoding="utf-8",
+             )
+ 
+diff --git a/orbit3d_ext/image_mmap_for_nodes.py b/orbit3d_ext/image_mmap_for_nodes.py
+--- a/orbit3d_ext/image_mmap_for_nodes.py
++++ b/orbit3d_ext/image_mmap_for_nodes.py
+@@ -15,7 +15,7 @@
+ 
+ import torch
+ 
+-from .image_mmap_nodes import Orbit3DImageBatchSpillMMap
++from .image_mmap_nodes import Orbit3DImageBatchSpillMMap, _VIEW_FOV_ATTR
+ from .image_spill_nodes import _GIB
+ 
+ 
+@@ -33,15 +33,17 @@
+         cache_session,
+         unique_id=None,
+         prompt=None,
+         execution_list=None,
++        fov=None,
+     ):
+         first_image, mmap_batch, report = super().run(
+             images,
+             cache_session,
+             unique_id=unique_id,
+             prompt=prompt,
+             execution_list=execution_list,
++            fov=fov,
+         )
+         view_count = int(mmap_batch.shape[0])
+         if view_count < 1:
+             raise RuntimeError("Mapped VSR batch unexpectedly has zero views")
+@@ -72,8 +74,8 @@
+             }
+         }
+ 
+-    RETURN_TYPES = ("IMAGE",)
+-    RETURN_NAMES = ("image",)
++    RETURN_TYPES = ("IMAGE", "FLOAT")
++    RETURN_NAMES = ("image", "fov")
+     FUNCTION = "run"
+     CATEGORY = "Orbit to 3D/Cache"
+ 
+@@ -96,6 +98,16 @@
+         if i < 0 or i >= view_count:
+             raise IndexError(f"MMap view index {i} out of range 0..{view_count - 1}")
+ 
++        # Read metadata from the original parent, not from its sliced view.
++        # 0.0 is the native MoGe auto-FOV sentinel when no metadata was supplied.
++        view_fovs = getattr(image, _VIEW_FOV_ATTR, None)
++        if view_fovs is None:
++            fov = 0.0
++        else:
++            if not isinstance(view_fovs, tuple) or len(view_fovs) != view_count:
++                raise RuntimeError("VSR mmap FOV metadata/view count mismatch")
++            fov = float(view_fovs[i])
++
+         storage = image.untyped_storage()
+         storage_ptr = int(storage.data_ptr())
+         frame_stride = int(image.stride(0))
+@@ -125,11 +137,12 @@
+             print(
+                 "[Orbit3D VSR MMap Index] "
+                 f"index={i}/{view_count - 1}; storage_offset={item.storage_offset()}; "
+-                "shared_storage=yes; copies=0",
++                f"shared_storage=yes; copies=0; "
++                f"fov={fov:.6f} ({'per-view' if view_fovs is not None else 'not supplied'})",
+                 flush=True,
+             )
+ 
+-        return (item,)
++        return (item, fov)
+ 
+ 
+ NODE_CLASS_MAPPINGS = {

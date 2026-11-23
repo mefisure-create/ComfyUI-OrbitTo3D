@@ -1,0 +1,450 @@
+{
+  "id": "41bc7e29-8f66-499d-8fea-7d14e83c2468",
+  "revision": 0,
+  "last_node_id": 104,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 100,
+      "type": "Orbit3DSS32SS64LatentRefinementExperimental",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        450,
+        600
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "link": null
+        },
+        {
+          "name": "pixal3d_mv_views",
+          "type": "PIXAL3D_MV_VIEWS",
+          "link": null
+        },
+        {
+          "name": "ss32_coords",
+          "type": "COORDS",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ss32_resolution",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ss64_coords",
+          "type": "COORDS",
+          "links": null
+        },
+        {
+          "name": "ss_resolution",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "links": null
+        },
+        {
+          "name": "base_ss64_coords",
+          "type": "COORDS",
+          "links": null
+        },
+        {
+          "name": "base_voxel_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "report_json",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "checkpoint_folder",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Orbit3DSS32SS64LatentRefinementExperimental"
+      },
+      "widgets_values": [
+        "gaussian_baseline",
+        1.0,
+        12,
+        12,
+        1234,
+        "fixed",
+        6.5,
+        0.05,
+        0.1,
+        1.0,
+        4.0,
+        "",
+        "",
+        0.35,
+        true,
+        "",
+        "anchored_soft_occlusion",
+        0.35,
+        1.5,
+        1.5,
+        1.5,
+        0.5,
+        false
+      ]
+    },
+    {
+      "id": 101,
+      "type": "Orbit3DSS32SS64LatentRefinementExperimental",
+      "pos": [
+        0,
+        650
+      ],
+      "size": [
+        450,
+        600
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "link": null
+        },
+        {
+          "name": "pixal3d_mv_views",
+          "type": "PIXAL3D_MV_VIEWS",
+          "link": null
+        },
+        {
+          "name": "ss32_coords",
+          "type": "COORDS",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ss32_resolution",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ss64_coords",
+          "type": "COORDS",
+          "links": null
+        },
+        {
+          "name": "ss_resolution",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "links": null
+        },
+        {
+          "name": "base_ss64_coords",
+          "type": "COORDS",
+          "links": null
+        },
+        {
+          "name": "base_voxel_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "report_json",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "checkpoint_folder",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Orbit3DSS32SS64LatentRefinementExperimental"
+      },
+      "widgets_values": [
+        "reencode_ss32",
+        0.3,
+        12,
+        12,
+        1234,
+        "fixed",
+        6.5,
+        0.05,
+        0.1,
+        1.0,
+        4.0,
+        "",
+        "",
+        0.35,
+        true,
+        "",
+        "anchored_soft_occlusion",
+        0.35,
+        1.5,
+        1.5,
+        1.5,
+        0.5,
+        false
+      ]
+    },
+    {
+      "id": 102,
+      "type": "Orbit3DSS32SS64LatentRefinementExperimental",
+      "pos": [
+        0,
+        1300
+      ],
+      "size": [
+        450,
+        600
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "link": null
+        },
+        {
+          "name": "pixal3d_mv_views",
+          "type": "PIXAL3D_MV_VIEWS",
+          "link": null
+        },
+        {
+          "name": "ss32_coords",
+          "type": "COORDS",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ss32_resolution",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ss64_coords",
+          "type": "COORDS",
+          "links": null
+        },
+        {
+          "name": "ss_resolution",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "links": null
+        },
+        {
+          "name": "base_ss64_coords",
+          "type": "COORDS",
+          "links": null
+        },
+        {
+          "name": "base_voxel_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "report_json",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "checkpoint_folder",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Orbit3DSS32SS64LatentRefinementExperimental"
+      },
+      "widgets_values": [
+        "reencode_ss32",
+        0.5,
+        12,
+        12,
+        1234,
+        "fixed",
+        6.5,
+        0.05,
+        0.1,
+        1.0,
+        4.0,
+        "",
+        "",
+        0.35,
+        true,
+        "",
+        "anchored_soft_occlusion",
+        0.35,
+        1.5,
+        1.5,
+        1.5,
+        0.5,
+        false
+      ]
+    },
+    {
+      "id": 103,
+      "type": "Orbit3DSS32SS64LatentRefinementExperimental",
+      "pos": [
+        0,
+        1950
+      ],
+      "size": [
+        450,
+        600
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "link": null
+        },
+        {
+          "name": "pixal3d_mv_views",
+          "type": "PIXAL3D_MV_VIEWS",
+          "link": null
+        },
+        {
+          "name": "ss32_coords",
+          "type": "COORDS",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "ss32_resolution",
+          "type": "INT",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ss64_coords",
+          "type": "COORDS",
+          "links": null
+        },
+        {
+          "name": "ss_resolution",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "links": null
+        },
+        {
+          "name": "base_ss64_coords",
+          "type": "COORDS",
+          "links": null
+        },
+        {
+          "name": "base_voxel_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "report_json",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "checkpoint_folder",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Orbit3DSS32SS64LatentRefinementExperimental"
+      },
+      "widgets_values": [
+        "reencode_ss32",
+        0.7,
+        12,
+        12,
+        1234,
+        "fixed",
+        6.5,
+        0.05,
+        0.1,
+        1.0,
+        4.0,
+        "",
+        "",
+        0.35,
+        true,
+        "",
+        "anchored_soft_occlusion",
+        0.35,
+        1.5,
+        1.5,
+        1.5,
+        0.5,
+        false
+      ]
+    },
+    {
+      "id": 104,
+      "type": "Note",
+      "pos": [
+        480,
+        10
+      ],
+      "size": [
+        510,
+        290
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {},
+      "widgets_values": [
+        "COMPARISON FRAGMENT: Connect each node's pipeline and pixal3d_mv_views from your existing turntable workflow. B/C/D additionally require ss32_coords + resolution=32. Run ONE at a time, then route the ss64_coords to Orbit3DSS64Shape512Experimental. Do not force-fill. For same latent at .30/.50/.70, switch B/C/D to saved_ss64_latent and paste A's result_latent.safetensors path."
+      ],
+      "color": "#2f4454",
+      "bgcolor": "#3c5566"
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

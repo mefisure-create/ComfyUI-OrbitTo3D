@@ -47,6 +47,7 @@ from .orbit3d_ext.production_cache_nodes import (
 )
 from .orbit3d_ext.unified_cache_nodes import Orbit3DDecodeUnifiedCacheFrame
 from .orbit3d_ext.camera_checkpoint_nodes import Orbit3DExportPixal3DMVCameras
+from .orbit3d_ext.sparse_lora_nodes import Orbit3DLoadSparseLoRA
 from .orbit3d_ext.experimental_shape1024_direct_nodes import Orbit3DSS64Shape1024DirectExperimental
 from .orbit3d_ext.experimental_shape_nodes import (
     Orbit3DSaveSparseStage,
@@ -107,6 +108,7 @@ NODE_CLASS_MAPPINGS = {
 
     # Core reconstruction and preparation
     "Orbit3DLoadModel": Orbit3DLoadModel,
+    "Orbit3DLoadSparseLoRA": Orbit3DLoadSparseLoRA,
     "Orbit3DMultiViewConfig": Orbit3DMultiViewConfig,
     "Orbit3DSparseGenerator": Orbit3DSparseGenerator,
     "Orbit3DShapeGenerator": Orbit3DShapeGenerator,
@@ -156,6 +158,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
 
     # Core reconstruction and preparation
     "Orbit3DLoadModel": "Orbit3D - Load Model",
+    "Orbit3DLoadSparseLoRA": "Orbit3D - Load Sparse LoRA",
     "Orbit3DMultiViewConfig": "Orbit3D - MultiView Config",
     "Orbit3DSparseGenerator": "Orbit3D - Sparse Generator",
     "Orbit3DShapeGenerator": "Orbit3D - Shape 512 Generator",
@@ -241,3 +244,65 @@ except Exception as _orbit3d_ram_profile_error:
     print(f"[Orbit3D RAM Profile] instrumentation unavailable: {_orbit3d_ram_profile_error!r}")
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
+
+
+# ORBIT3D_SHAPE_INPUT_AUDIT
+from .orbit3d_ext.orbit_shape_input_audit_nodes import (
+    Orbit3DSS64Shape512InputAudit,
+)
+
+NODE_CLASS_MAPPINGS[
+    "Orbit3DSS64Shape512InputAudit"
+] = Orbit3DSS64Shape512InputAudit
+
+NODE_DISPLAY_NAME_MAPPINGS[
+    "Orbit3DSS64Shape512InputAudit"
+] = "Orbit3D - SS64 Shape512 Input Audit [Experimental]"
+
+# ORBIT3D_SHAPE_VELOCITY_AUDIT
+from .orbit3d_ext.orbit_shape_velocity_audit_nodes import (
+    Orbit3DSS64Shape512VelocityAudit,
+)
+
+NODE_CLASS_MAPPINGS["Orbit3DSS64Shape512VelocityAudit"] = (
+    Orbit3DSS64Shape512VelocityAudit
+)
+
+NODE_DISPLAY_NAME_MAPPINGS["Orbit3DSS64Shape512VelocityAudit"] = (
+    "Orbit3D - SS64 Shape512 Velocity Audit [Experimental]"
+)
+
+# Experimental cross-conditioning audit.
+from .orbit3d_ext.orbit_cross_conditioning_nodes import (
+    Orbit3DSS64CrossConditioningAudit,
+)
+
+NODE_CLASS_MAPPINGS.update({
+    "Orbit3DSS64CrossConditioningAudit":
+        Orbit3DSS64CrossConditioningAudit,
+})
+
+NODE_DISPLAY_NAME_MAPPINGS.update({
+    "Orbit3DSS64CrossConditioningAudit":
+        "Orbit3D - SS64 Cross Conditioning Audit [Experimental]",
+})
+
+# Experimental Common K/V self-attention audit.
+from .orbit3d_ext.orbit_common_kv_audit_nodes import (
+    Orbit3DSS64CommonKVAudit,
+)
+
+NODE_CLASS_MAPPINGS.update({
+    "Orbit3DSS64CommonKVAudit":
+        Orbit3DSS64CommonKVAudit,
+})
+
+NODE_DISPLAY_NAME_MAPPINGS.update({
+    "Orbit3DSS64CommonKVAudit":
+        "Orbit3D - SS64 Common KV Audit [Experimental]",
+})
+
+# ORBIT3D_SS_TRAINING_EXPORT_V1
+from .orbit3d_ext.ss_training_export_nodes import Orbit3DExportSS64TrainingConditioning
+NODE_CLASS_MAPPINGS["Orbit3DExportSS64TrainingConditioning"] = Orbit3DExportSS64TrainingConditioning
+NODE_DISPLAY_NAME_MAPPINGS["Orbit3DExportSS64TrainingConditioning"] = "Orbit3D - Export SS64 Training Conditioning [Experimental]"
