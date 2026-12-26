@@ -712,7 +712,11 @@ class DinoV3ProjFeatureExtractor(nn.Module):
         """Extract features using DINOv3."""
         image = image.to(self.model.embeddings.patch_embeddings.weight.dtype)
         hidden_states = self.model.embeddings(image, bool_masked_pos=None)
-        position_embeddings = self.model.rope_embeddings(image)
+        # Transformers 5 renamed the DINOv3 RoPE module.
+        rope = getattr(self.model, "rotary_emb", None)
+        if rope is None:
+            rope = self.model.rope_embeddings
+        position_embeddings = rope(image)
 
         # transformers < 5
         if hasattr(self.model,'layer'):

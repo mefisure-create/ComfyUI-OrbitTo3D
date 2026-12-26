@@ -12,19 +12,36 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - name: Clone visualbruno upstream
         run: git clone --filter=blob:none https://github.com/visualbruno/ComfyUI-Trellis2.git .upstream/ComfyUI-Trellis2
+      - name: Read last reviewed commit
+        id: review
+        run: |
+          python - <<'PY'
+          import json, os, re
+          meta = json.load(open("upstream_symbols.json"))["upstream"]
+          reviewed = meta["checked_main_commit"]
+          assert re.fullmatch("[a-f0-9]{40}", reviewed)
+          if reviewed != meta["base_commit"]:
+              print("::warning::Reviewed changes still await 24-view GPU regression. See UPSTREAM.md")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"sha={reviewed}", file=out)
+          PY
       - name: Check tracked upstream files and symbols
         run: >-
           python tools/check_upstream.py
           --upstream-repo .upstream/ComfyUI-Trellis2
+          --base ${{ steps.review.outputs.sha }}
           --target origin/main
           --json-report upstream-review.json
           --fail-on-change
       - name: Upload upstream review report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: upstream-review
           path: upstream-review.json

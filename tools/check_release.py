@@ -15,7 +15,7 @@ warnings = []
 
 # Compile every shipped Python source.
 for p in ROOT.rglob("*.py"):
-    if "__pycache__" in p.parts:
+    if set(p.parts) & {"__pycache__", ".upstream", ".git", ".venv"}:
         continue
     try:
         py_compile.compile(str(p), doraise=True)
@@ -75,6 +75,38 @@ if wtivo_classes != wtivo_display:
     errors.append(f"WTiVo class/display mapping mismatch: {sorted(wtivo_classes ^ wtivo_display)}")
 if not wtivo_expected <= wtivo_classes:
     errors.append(f"Required WTiVo IDs missing: {sorted(wtivo_expected - wtivo_classes)}")
+# Include late registrations without importing ComfyUI, CUDA or model weights.
+def extend_registry(name, keys, refiner_alias):
+    for node in ast.parse((ROOT / "__init__.py").read_text()).body:
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Subscript):
+            target = node.targets[0]
+            if ast.unparse(target.value) != name:
+                continue
+            extra = [ast.literal_eval(target.slice)]
+        elif (isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
+              and ast.unparse(node.value.func) == name + ".update"):
+            arg = node.value.args[0]
+            if isinstance(arg, ast.Dict):
+                extra = [ast.literal_eval(k) for k in arg.keys]
+            elif ast.unparse(arg) == refiner_alias:
+                extra, _ = mapping_keys(ROOT / "orbit3d_ext/ss64_hybrid_refiner_nodes.py", name)
+            else:
+                errors.append(f"Unsupported registry update: {ast.unparse(arg)}")
+                continue
+        else:
+            continue
+        for key in extra:
+            if key in keys or key in wtivo_classes:
+                errors.append(f"Duplicate registration in {name}: {key}")
+            keys.add(key)
+
+
+extend_registry("NODE_CLASS_MAPPINGS", registered, "_orbit_refiner_classes")
+extend_registry("NODE_DISPLAY_NAME_MAPPINGS", display, "_orbit_refiner_names")
+core_expected.update({"Orbit3DSS64SurfaceAll", "Orbit3DExportSS64TrainingConditioning",
+                      "Orbit3DSS64RefinerCapture", "Orbit3DSS64MGEEvidence",
+                      "Orbit3DSS64HybridRefiner", "Orbit3DLoadSS64HybridRefiner",
+                      "Orbit3DSS64HybridApply"})
 if registered != display:
     errors.append(f"Core class/display mapping mismatch: {sorted(registered ^ display)}")
 all_public = registered | wtivo_classes
@@ -105,6 +137,18 @@ for required_type in ("Orbit3DUnifiedViewSpill", "Orbit3DWTiVoExternalRunner", "
 for debug_type in ("Pixal3DDebugExportMesh", "Pixal3DDebugExportSparse", "Pixal3DDebugExportShape"):
     if debug_type in workflow_node_types:
         warnings.append(f"Example depends on a non-shipped debug node: {debug_type}")
+
+for example in workflow_path.parent.glob("*.json"):
+    if example == workflow_path:
+        continue
+    workflow_node_types.clear()
+    graph = json.loads(example.read_text(encoding="utf-8"))
+    collect_workflow_nodes(graph.get("nodes", []))
+    for subgraph in graph.get("definitions", {}).get("subgraphs", []):
+        collect_workflow_nodes(subgraph.get("nodes", []))
+    for kind in sorted(workflow_node_types - all_public):
+        if kind.startswith("Orbit3D"):
+            errors.append(f"{example.name}: unknown node {kind}")
 
 # Extended MoGe node must inherit native execution rather than copy it.
 moge_path = ROOT / "orbit3d_ext" / "moge_nodes.py"

@@ -282,25 +282,16 @@ class Trellis2LoadModel:
             
         model_path = os.path.join(folder_paths.models_dir, modelname)
         
-        if not os.path.exists(model_path):
-            print(f"Downloading model to: {model_path}")
+        config_name = "pipeline.json"
+        if modelname == "visualbruno/TRELLIS.2-4B-FP8":
+            config_name = "pipeline_fp8.json"
+        elif modelname == "TencentARC/Pixal3D" and pixal3d_multiview:
+            config_name = "pipeline_mv.json"
+        # A directory can exist after an interrupted download or a different variant.
+        if not os.path.isfile(os.path.join(model_path, config_name)):
+            print(f"Missing {config_name}, downloading model to: {model_path}")
             from huggingface_hub import snapshot_download
-            snapshot_download(
-                repo_id=modelname,
-                local_dir=model_path,
-                local_dir_use_symlinks=False,
-            )
-        elif modelname == "TencentARC/Pixal3D" and pixal3d_multiview and not os.path.exists(os.path.join(model_path, 'pipeline_mv.json')):
-            # A Pixal3D folder downloaded before the multi-view release has no
-            # pipeline_mv.json / ckpts/*_mv. snapshot_download skips what is already
-            # there, so this only pulls the missing multi-view files.
-            print(f"Multi-view weights missing in {model_path}, downloading them ...")
-            from huggingface_hub import snapshot_download
-            snapshot_download(
-                repo_id=modelname,
-                local_dir=model_path,
-                local_dir_use_symlinks=False,
-            )
+            snapshot_download(repo_id=modelname, local_dir=model_path)
 
         dinov3_model_path = os.path.join(folder_paths.models_dir,"facebook","dinov3-vitl16-pretrain-lvd1689m","model.safetensors")
         if not os.path.exists(dinov3_model_path):
@@ -312,16 +303,12 @@ class Trellis2LoadModel:
             
             os.makedirs(target_dir, exist_ok=True)
 
-            # Enable the fast Rust-based transfer backend (multi-connection, much faster)
-            os.environ.setdefault("HF_HUB_ENABLE_HF_TRANSFER", "1")
-
             for fname in ["model.safetensors", "config.json", "preprocessor_config.json"]:
                 print(f"downloading {fname} ...")
                 downloaded_path = hf_hub_download(
                     repo_id=repo_id,
                     filename=fname,
                     local_dir=target_dir,
-                    local_dir_use_symlinks=False,
                 )
                 print(f"{fname} -> {downloaded_path}")            
         

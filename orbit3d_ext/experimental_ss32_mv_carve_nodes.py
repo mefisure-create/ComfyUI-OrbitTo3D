@@ -94,6 +94,7 @@ class Orbit3DSS32MVConfirmedCarveExperimental:
     this occupancy-only experiment can still bridge true natural gaps hidden in
     *all* views. Audit-only is the default and NEVER sends additions to Shape512.
     """
+    DEPRECATED = True
     CATEGORY = 'Orbit to 3D/Experimental'
     FUNCTION = 'process'
     OUTPUT_NODE = True

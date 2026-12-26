@@ -15,18 +15,7 @@ SS32 даёт надёжную объёмную основу, а обычная 
 5. Старый unified MV cache: `/home/ai/orbit3d-cache/orbit3d_20261109_110900_309671_144fb24f/spill_Unified_manifest.json`. Пути взяты из приложенного вами workflow; если эти каталоги удалены, замените актуальными.
 6. ComfyUI Pixal3D MV, CUDA, numpy, torch, scipy, PIL; если выбрана опциональная глубина, нужны native `moge_depth_native` или `marigold_depth_native` и маски/конфиденсы.
 
-## Установка
-
-```
-cd /home/ai/ComfyUI/custom_nodes/ComfyUI-OrbitTo3D
-git switch resolution_test
-git status --short
-git apply --check /путь/к/orbit_ss32_mv_carve.patch
-git apply /путь/к/orbit_ss32_mv_carve.patch
-python -m py_compile orbit3d_ext/experimental_ss32_mv_carve_nodes.py
-```
-
-Перезапустить ComfyUI. Изменения добавляют только отдельную ноду и регистрацию, не меняют production-генераторы, веса и экспериментальную латентную ноду.
+Нода сохранена для старых графов и помечена как устаревшая. Отдельный патч не нужен.
 
 ## Workflow 1: только диагностика
 

@@ -5,8 +5,15 @@
 - Repository: `https://github.com/visualbruno/ComfyUI-Trellis2`
 - Orbit reference baseline: `b0e84c0f29857a444e8bcb5b9be2ea218e96efd0`
 - Base date: 2026-09-25
-- Last reviewed upstream check: 2026-10-29 (v0.1.0 baseline; not re-reviewed for 0.1.1)
-- Upstream `main` at that review: `b0e84c0f29857a444e8bcb5b9be2ea218e96efd0`
+- Source review on 2026-12-26 through `2513dabfd939652484cdbcd27743f9a859364a06` on resolution_test.
+- GPU acceptance is pending. Keep the reference baseline until the clean-room regression passes.
+
+### December review
+
+- `4c117c3` — check the selected pipeline configuration before downloading. Keep the Orbit MV and FP8 choices. Omit ReconViaGen, UV atlas and texture filling from this mesh-only package.
+- `4f2de86` — support DINOv3 rotary_emb and rope_embeddings in the retained projection extractor.
+- `2513dab` — omit binary wheels for a different Python/Torch ABI. Orbit uses the host installation.
+- The loader also drops obsolete Hub download arguments. CPU tests use a small random DINOv3 and require no downloads of model weights.
 
 Orbit is derived from Trellis2 but intentionally removes large subsystems (single-view paths, texture/PBR generation, training/rendering utilities and other code not needed by the mesh-only multiview path). For that reason Orbit must **not** periodically merge the whole Trellis2 repository.
 
@@ -59,7 +66,7 @@ python tools/check_upstream.py \
   --fail-on-change
 ```
 
-Any tracked upstream change makes the workflow fail visibly. **The workflow never edits Orbit, merges commits, or advances the baseline.**
+The workflow compares against checked_main_commit and flags new changes or local drift. A warning remains while the GPU baseline lags behind the source review. The manual command above compares against base_commit and continues to return 2 until acceptance. Use that full comparison for rebaselining. Scheduled runs use the default branch. Select resolution_test for a manual dispatch during development. **The workflow never edits Orbit, merges commits, or advances the baseline.**
 
 For a local review, use:
 

@@ -153,6 +153,7 @@ def _load_state(path: str) -> torch.Tensor:
 
 
 class Orbit3DSS32SS64LatentRefinementExperimental:
+    DEPRECATED = True
     CATEGORY = "Orbit to 3D/Experimental"
     FUNCTION = "process"
     RETURN_TYPES = ("COORDS", "INT", "TRELLIS2PIPELINE", "COORDS", "INT", "STRING", "STRING")

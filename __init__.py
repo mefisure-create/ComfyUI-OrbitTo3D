@@ -83,7 +83,13 @@ VGGTTurntableFourViewsNative.CATEGORY = "Orbit to 3D/Views"
 TurntableCyclicRealBasicVSR.CATEGORY = "Orbit to 3D/Views"
 
 # Stable ComfyUI node IDs -> Python implementation classes.
+# Keep historical workflow IDs loadable without listing them in the node menu.
+from .orbit3d_ext.experimental_ss32_mv_carve_nodes import Orbit3DSS32MVConfirmedCarveExperimental
+from .orbit3d_ext.experimental_ss_latent_refinement_nodes import Orbit3DSS32SS64LatentRefinementExperimental
+
 NODE_CLASS_MAPPINGS = {
+    "Orbit3DSS32MVConfirmedCarveExperimental": Orbit3DSS32MVConfirmedCarveExperimental,
+    "Orbit3DSS32SS64LatentRefinementExperimental": Orbit3DSS32SS64LatentRefinementExperimental,
     # Production cache
     "Orbit3DCacheSession": Orbit3DProductionCacheSession,
     "Orbit3DVSRBatchCache": Orbit3DVSRBatchCache,
@@ -135,6 +141,8 @@ NODE_CLASS_MAPPINGS = {
 
 # Node IDs -> user-visible names. Keys must match NODE_CLASS_MAPPINGS.
 NODE_DISPLAY_NAME_MAPPINGS = {
+    "Orbit3DSS32MVConfirmedCarveExperimental": "Orbit3D - SS32 MV Free-Space Carve [Legacy]",
+    "Orbit3DSS32SS64LatentRefinementExperimental": "Orbit3D - SS32 to SS64 Latent Refinement [Legacy]",
     # Production cache
     "Orbit3DCacheSession": "Orbit3D - Create Cache Session",
     "Orbit3DVSRBatchCache": "Orbit3D - Cache VSR Batch (MMap)",
@@ -306,3 +314,12 @@ NODE_DISPLAY_NAME_MAPPINGS.update({
 from .orbit3d_ext.ss_training_export_nodes import Orbit3DExportSS64TrainingConditioning
 NODE_CLASS_MAPPINGS["Orbit3DExportSS64TrainingConditioning"] = Orbit3DExportSS64TrainingConditioning
 NODE_DISPLAY_NAME_MAPPINGS["Orbit3DExportSS64TrainingConditioning"] = "Orbit3D - Export SS64 Training Conditioning [Experimental]"
+
+# BEGIN ORBIT3D HYBRID REFINER V1
+from .orbit3d_ext.ss64_hybrid_refiner_nodes import (
+    NODE_CLASS_MAPPINGS as _orbit_refiner_classes,
+    NODE_DISPLAY_NAME_MAPPINGS as _orbit_refiner_names,
+)
+NODE_CLASS_MAPPINGS.update(_orbit_refiner_classes)
+NODE_DISPLAY_NAME_MAPPINGS.update(_orbit_refiner_names)
+# END ORBIT3D HYBRID REFINER V1
