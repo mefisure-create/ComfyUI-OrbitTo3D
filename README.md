@@ -1,23 +1,25 @@
 # ComfyUI-OrbitTo3D
 
-**Version:** `0.1.1` · **Repository:** https://github.com/mefisure-create/ComfyUI-OrbitTo3D
+**Version:** `0.1.2` · **Repository:** https://github.com/mefisure-create/ComfyUI-OrbitTo3D
 **Comfy Registry:** `orbit-to-3d` (publisher `@fadj`)
 
 `ComfyUI-OrbitTo3D` is a **mesh-only, high-precision multiview reconstruction extension for ComfyUI**. It takes a turntable video, estimates the frame-to-yaw correspondence with VGGT-Omega, enhances selected views with cyclic RealBasicVSR, prepares Marigold V2/MoGe-3 geometric evidence, and reconstructs a Pixal3D mesh using consistent multiview observations.
 
 The project is derived from, and coexists with, [`visualbruno/ComfyUI-Trellis2`](https://github.com/visualbruno/ComfyUI-Trellis2). Its compatible `TRELLIS2PIPELINE` / `MESHWITHVOXEL` sockets enable downstream Trellis2 decoding and mesh operations. The reviewed reference baseline is `b0e84c0f29857a444e8bcb5b9be2ea218e96efd0`; see [UPSTREAM.md](UPSTREAM.md) for provenance and the update contract.
 
-## What's new in 0.1.1
+## Two-pass workflow · 0.1.2
 
-- **Disk-backed multiview preprocessing:** an Akatz-driven per-view loop stores VSR inputs and synchronized image/mask, MoGe, Marigold normal/depth data on disk instead of retaining every view in RAM. Unified manifests support opening the reconstruction packet later, persistent snapshots, and cleanup of temporary sessions.
-- **WTiVo mesh post-processing integration:** a pre-clean → external WTiVo remesh/repair → post-clean route accepts and returns `MESHWITHVOXEL`, uses transient resource-limited worker execution, and reports topology/resource diagnostics. **WTiVo itself and the privileged launcher are separate local installations**, not bundled binaries.
-- **Checkpoints and diagnostics:** optional Sparse/Shape and mesh checkpoints, debug/repair helpers and RAM-profiling support.
+[Open the example](example_workflows/OrbitTo3D_0.1.2.json) · [Русская инструкция](README_RU.md)
 
-The bundled [0.1.1 workflow](example_workflows/OrbitTo3D_HighPrecision_MultiView.json) is configured for a **3° yaw grid (120 views)** with 1536 ShapeHR and WTiVo 1536→2048. It captures the supplied working configuration, including **machine-specific absolute paths and external debug-export nodes**; adapt those before running on another host. The earlier **24-view / 15° clean-room regression** is retained as a reference, **not** presented as validation of the entire new 120-view + WTiVo graph.
+1. Prepare 120 views at 3° intervals in the persistent Unified Cache. Run SS32 → Shape512 → Cascade 1024, decode, repair and simplify.
+2. **Pixal3D → Mesh to PGT64** converts the first native mesh to 64³ support via FDG1024. Universal Shape512 consumes these coordinates. Cascade 1536 uses the same multiview conditioning and detail tiles.
+3. **Repair** contains Component Cleaner [WTiVo] and WTiVo External Runner. **Export** contains Export Sparse Voxels, Export Mesh and Export Raw Shape. The graph exports both passes to PLY and keeps automatic cache deletion off.
 
-## SS64 completion (resolution_test)
+Select the input video and adjust cache, VGGT and WTiVo paths on your host. External Trellis2 decode/simplify nodes, WTiVo tools, weights and the preprocessing dependencies listed below are still required. The separate StageDebug and MeshToPGT64 packs are optional for old graphs. GPU regression of the combined graph remains pending.
 
-The opt-in **Sparse64 Generator T5 + SurfaceAll** adds conservative one-pass occupancy completion to native SS64. See [SS64 completion notes](docs/SS64_COMPLETION.md) for the exact rule, node sockets, checkpoint compatibility, observed results and limitations. The normal sparse generator and Shape/Cascade paths are unchanged.
+## SS64 completion
+
+The opt-in **Sparse64 Generator T5 + SurfaceAll** adds conservative one-pass occupancy completion to native SS64. See [SS64 completion notes](docs/SS64_COMPLETION.md) for the exact rule, node sockets, checkpoint compatibility, observed results and limitations.
 
 ## Documentation
 

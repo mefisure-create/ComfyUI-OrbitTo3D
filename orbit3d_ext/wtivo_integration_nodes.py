@@ -569,7 +569,7 @@ class Orbit3DComponentCleanerPLY:
     RETURN_TYPES = ('MESHWITHVOXEL','STRING')
     RETURN_NAMES = ('mesh','report')
     FUNCTION = 'clean'
-    CATEGORY = 'Orbit3D/Mesh/WTiVo'
+    CATEGORY = 'Orbit to 3D/Repair'
     DESCRIPTION = ('Mesh-in / mesh-out conservative component cleaner. '
                    'Disk PLY is internal; pre/post reports and removed geometry saved to files.')
 
@@ -660,7 +660,7 @@ class Orbit3DWTiVoExternalRunner:
     RETURN_TYPES = ('MESHWITHVOXEL','STRING')
     RETURN_NAMES = ('mesh','report')
     FUNCTION = 'run'
-    CATEGORY = 'Orbit3D/Mesh/WTiVo'
+    CATEGORY = 'Orbit to 3D/Repair'
     DESCRIPTION = ('ComfyUI-controlled transient WTiVo worker: offload ComfyUI models first; '
                    'cgroup memory cap; stop worker on prompt cancellation; per-node report.')
 

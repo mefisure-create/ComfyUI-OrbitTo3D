@@ -1,8 +1,8 @@
 {
   "id": "bdc559ba-679b-4aef-bacf-65bcfcec0986",
-  "revision": 4,
-  "last_node_id": 877,
-  "last_link_id": 2038,
+  "revision": 5,
+  "last_node_id": 908,
+  "last_link_id": 2146,
   "nodes": [
     {
       "id": 1,
@@ -29,8 +29,8 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
         "Node name for S&R": "Orbit3DLoadModel",
         "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
@@ -85,33 +85,34 @@
           "name": "coords",
           "type": "COORDS",
           "links": [
-            75,
-            2022
+            2047,
+            2134
           ]
         },
         {
           "name": "sparse_structure_resolution",
           "type": "INT",
           "links": [
-            81
+            2144,
+            2145
           ]
         },
         {
           "name": "pipeline",
           "type": "TRELLIS2PIPELINE",
           "links": [
-            73
+            2049
           ]
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
         "Node name for S&R": "Orbit3DSparseGenerator",
         "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
       "widgets_values": [
-        2059609874,
+        965363089,
         "randomize",
         12,
         7.5,
@@ -137,7 +138,7 @@
         0.5
       ],
       "widgets_values_named": {
-        "seed": 2059609874,
+        "seed": 965363089,
         "control_after_generate": "randomize",
         "sparse_structure_steps": 12,
         "sparse_structure_guidance_strength": 7.5,
@@ -164,109 +165,6 @@
       }
     },
     {
-      "id": 36,
-      "type": "Orbit3DShapeGenerator",
-      "pos": [
-        4165.678929374693,
-        90.62141479098041
-      ],
-      "size": [
-        336,
-        482
-      ],
-      "flags": {},
-      "order": 45,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "pipeline",
-          "type": "TRELLIS2PIPELINE",
-          "link": 73
-        },
-        {
-          "name": "coords",
-          "type": "COORDS",
-          "link": 75
-        },
-        {
-          "name": "pixal3d_mv_views",
-          "shape": 7,
-          "type": "PIXAL3D_MV_VIEWS",
-          "link": 1804
-        }
-      ],
-      "outputs": [
-        {
-          "name": "shape_slat",
-          "type": "SHAPE_SLAT",
-          "links": [
-            79,
-            2023
-          ]
-        },
-        {
-          "name": "resolution",
-          "type": "INT",
-          "links": [
-            80,
-            2025
-          ]
-        },
-        {
-          "name": "pipeline",
-          "type": "TRELLIS2PIPELINE",
-          "links": [
-            77,
-            2024
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
-        "Node name for S&R": "Orbit3DShapeGenerator",
-        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
-      },
-      "widgets_values": [
-        512,
-        12,
-        6.5,
-        0.05,
-        4,
-        "euler",
-        0.1,
-        1,
-        false,
-        0,
-        4,
-        1,
-        "normal+depth",
-        "Marigold",
-        "MoGe",
-        "Marigold",
-        "Marigold"
-      ],
-      "widgets_values_named": {
-        "resolution": 512,
-        "shape_steps": 12,
-        "shape_guidance_strength": 6.5,
-        "shape_guidance_rescale": 0.05,
-        "shape_rescale_t": 4,
-        "shape_sampler": "euler",
-        "shape_guidance_interval_start": 0.1,
-        "shape_guidance_interval_end": 1,
-        "verbose": false,
-        "dino_lock": 0,
-        "dino_substeps": 4,
-        "dino_foundation_cap": 1,
-        "shape_seed_mode": "normal+depth",
-        "shape_seed": "Marigold",
-        "shape512_mode": "MoGe",
-        "shape512_normals_source": "Marigold",
-        "shape512_depth_source": "Marigold"
-      }
-    },
-    {
       "id": 37,
       "type": "Orbit3DShapeCascadeGenerator",
       "pos": [
@@ -275,27 +173,27 @@
       ],
       "size": [
         336,
-        622
+        646
       ],
       "flags": {},
-      "order": 46,
+      "order": 47,
       "mode": 0,
       "inputs": [
         {
           "name": "pipeline",
           "type": "TRELLIS2PIPELINE",
-          "link": 77
+          "link": 2051
         },
         {
           "name": "shape_slat",
           "type": "SHAPE_SLAT",
-          "link": 79
+          "link": 2050
         },
         {
           "name": "pixal3d_mv_views",
           "shape": 7,
           "type": "PIXAL3D_MV_VIEWS",
-          "link": 1806
+          "link": 2053
         },
         {
           "name": "from_resolution",
@@ -303,7 +201,7 @@
           "widget": {
             "name": "from_resolution"
           },
-          "link": 80
+          "link": 2052
         },
         {
           "name": "sparse_structure_resolution",
@@ -311,7 +209,7 @@
           "widget": {
             "name": "sparse_structure_resolution"
           },
-          "link": 81
+          "link": 2121
         }
       ],
       "outputs": [
@@ -319,24 +217,21 @@
           "name": "shape_slat",
           "type": "SHAPE_SLAT",
           "links": [
-            85,
-            2026
+            85
           ]
         },
         {
           "name": "resolution",
           "type": "INT",
           "links": [
-            86,
-            2028
+            86
           ]
         },
         {
           "name": "pipeline",
           "type": "TRELLIS2PIPELINE",
           "links": [
-            84,
-            2027
+            84
           ]
         },
         {
@@ -346,14 +241,14 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
         "Node name for S&R": "Orbit3DShapeCascadeGenerator",
         "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
       "widgets_values": [
-        0,
-        1536,
+        512,
+        1024,
         32,
         999999,
         12,
@@ -373,11 +268,12 @@
         "inherit",
         0,
         "off",
-        ""
+        "",
+        3
       ],
       "widgets_values_named": {
-        "from_resolution": 0,
-        "to_resolution": 1536,
+        "from_resolution": 512,
+        "to_resolution": 1024,
         "sparse_structure_resolution": 32,
         "max_num_tokens": 999999,
         "shape_steps": 12,
@@ -397,7 +293,8 @@
         "shape_hr_seed_mode": "inherit",
         "shape_hr_seed": 0,
         "shape_hr_noise_cache_mode": "off",
-        "shape_hr_noise_cache_path": ""
+        "shape_hr_noise_cache_path": "",
+        "detail_tile_grid": 3
       }
     },
     {
@@ -445,8 +342,7 @@
           "name": "mesh",
           "type": "MESHWITHVOXEL",
           "links": [
-            2019,
-            2031
+            2100
           ]
         },
         {
@@ -457,7 +353,9 @@
         {
           "name": "pipeline",
           "type": "TRELLIS2PIPELINE",
-          "links": null
+          "links": [
+            2107
+          ]
         }
       ],
       "properties": {
@@ -796,7 +694,7 @@
         "Node name for S&R": "VHS_LoadVideo"
       },
       "widgets_values": {
-        "video": "MiniMax_H3_Experiment_A_Universal_00001_.mp4",
+        "video": "MiniMax_H3_Experiment_A_Universal_00004_.mp4",
         "force_rate": 0,
         "custom_width": 0,
         "custom_height": 0,
@@ -809,7 +707,7 @@
           "hidden": false,
           "paused": false,
           "params": {
-            "filename": "MiniMax_H3_Experiment_A_Universal_00001_.mp4",
+            "filename": "MiniMax_H3_Experiment_A_Universal_00004_.mp4",
             "type": "input",
             "format": "video/mp4",
             "force_rate": 0,
@@ -822,7 +720,7 @@
         }
       },
       "widgets_values_named": {
-        "video": "MiniMax_H3_Experiment_A_Universal_00001_.mp4",
+        "video": "MiniMax_H3_Experiment_A_Universal_00004_.mp4",
         "force_rate": 0,
         "custom_width": 0,
         "custom_height": 0,
@@ -835,7 +733,7 @@
           "hidden": false,
           "paused": false,
           "params": {
-            "filename": "MiniMax_H3_Experiment_A_Universal_00001_.mp4",
+            "filename": "MiniMax_H3_Experiment_A_Universal_00004_.mp4",
             "type": "input",
             "format": "video/mp4",
             "force_rate": 0,
@@ -987,7 +885,7 @@
         771.4026432413791
       ],
       "size": [
-        249.64999389648438,
+        250.1842041015625,
         148.26438360482712
       ],
       "flags": {},
@@ -1288,8 +1186,8 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
         "Node name for S&R": "Orbit3DRealBasicVSR",
         "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
@@ -1323,7 +1221,7 @@
       ],
       "size": [
         307.4499877929687,
-        422
+        462
       ],
       "flags": {},
       "order": 18,
@@ -1354,7 +1252,9 @@
         {
           "name": "report",
           "type": "STRING",
-          "links": null
+          "links": [
+            2070
+          ]
         },
         {
           "name": "fov_x_deg",
@@ -1379,11 +1279,21 @@
           "name": "axis_diagnostic",
           "type": "STRING",
           "links": null
+        },
+        {
+          "name": "per_view_fov",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "estimated_yaw_deg",
+          "type": "STRING",
+          "links": []
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
         "Node name for S&R": "Orbit3DVGGTViewSelector",
         "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
@@ -1420,12 +1330,12 @@
       "id": 784,
       "type": "d2a1ee5a-be86-419a-9405-595b29f56306",
       "pos": [
-        1892.9442277319101,
+        1891.7924955672681,
         581.0277498741748
       ],
       "size": [
-        212.9749969482422,
-        206
+        277.7631530761719,
+        282
       ],
       "flags": {},
       "order": 22,
@@ -1435,6 +1345,27 @@
           "name": "image",
           "type": "IMAGE",
           "link": 1964
+        },
+        {
+          "name": "mmap_batch",
+          "type": "IMAGE",
+          "link": 2041
+        },
+        {
+          "name": "azimuths",
+          "type": "STRING",
+          "link": 2042
+        },
+        {
+          "name": "fov_deg",
+          "type": "FLOAT",
+          "link": 2046
+        },
+        {
+          "name": "camera_calibration",
+          "shape": 7,
+          "type": "STRING",
+          "link": 2070
         }
       ],
       "outputs": [
@@ -1507,6 +1438,27 @@
           "links": [
             2001
           ]
+        },
+        {
+          "label": "Axis calibration report",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "label": "Canvas FOV",
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            2003
+          ]
+        },
+        {
+          "name": "camera_distance",
+          "type": "FLOAT",
+          "links": [
+            2066
+          ]
         }
       ],
       "title": "Prepare Canvas / Padding",
@@ -1521,7 +1473,7 @@
       "type": "Orbit3DMultiViewConfig",
       "pos": [
         3265.162498993543,
-        794.795873561138
+        792.688136921415
       ],
       "size": [
         309.1515534423406,
@@ -1602,6 +1554,14 @@
             "name": "fov"
           },
           "link": 1824
+        },
+        {
+          "name": "distance",
+          "type": "FLOAT",
+          "widget": {
+            "name": "distance"
+          },
+          "link": 2068
         }
       ],
       "outputs": [
@@ -1609,9 +1569,11 @@
           "name": "pixal3d_mv_views",
           "type": "PIXAL3D_MV_VIEWS",
           "links": [
-            1804,
             1805,
-            1806
+            2048,
+            2053,
+            2129,
+            2130
           ]
         },
         {
@@ -1621,8 +1583,8 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
         "Node name for S&R": "Orbit3DMultiViewConfig",
         "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
@@ -1672,7 +1634,8 @@
           "type": "STRING",
           "links": [
             1808,
-            1810
+            1810,
+            2042
           ]
         },
         {
@@ -1689,8 +1652,8 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
         "Node name for S&R": "Orbit3DAngleGrid",
         "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
@@ -1749,10 +1712,10 @@
       "title": "2. Task Configuration",
       "properties": {},
       "widgets_values": [
-        "### 2. Task Configuration\n`Yaw/Pitch Angle Grid` is the single source of requested camera angles.\n\n- `yaw_step=15` → 24 views around the Y axis.\n- Keep **`pitch_step=360`** for the verified yaw-only workflow.\n- `azimuths` drives both **VGGT target_angles** and **MultiView Config**.\n- `elevations` drives MultiView Config.\n- Select your full 360° turntable video in `Load Video`.\n\nChanging yaw density here automatically keeps frame selection and reconstruction camera metadata synchronized."
+        "### 2. Task Configuration\n3° yaw steps across 360° select 120 views. Keep pitch_step at 360 for the horizontal orbit."
       ],
       "widgets_values_named": {
-        "text": "### 2. Task Configuration\n`Yaw/Pitch Angle Grid` is the single source of requested camera angles.\n\n- `yaw_step=15` → 24 views around the Y axis.\n- Keep **`pitch_step=360`** for the verified yaw-only workflow.\n- `azimuths` drives both **VGGT target_angles** and **MultiView Config**.\n- `elevations` drives MultiView Config.\n- Select your full 360° turntable video in `Load Video`.\n\nChanging yaw density here automatically keeps frame selection and reconstruction camera metadata synchronized."
+        "text": "### 2. Task Configuration\n3° yaw steps across 360° select 120 views. Keep pitch_step at 360 for the horizontal orbit."
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -1776,10 +1739,10 @@
       "title": "3. Frame Selection & Preparation",
       "properties": {},
       "widgets_values": [
-        "### 3. Frame Selection & Preparation\n1. RMBG creates a clean subject cutout.\n2. Choose rotate directions in VGGT node\n3. VGGT estimates the camera orbit and chooses the frames closest to the requested yaw angles.\n4. Cyclic RealBasicVSR upscales the exact selected source frames while preserving their order.\n\n`0°` is always the **first video frame**. Set `clockwise` to match the object's temporal rotation direction."
+        "### 3. Frame Selection & Preparation\n1. BiRefNet creates a clean subject cutout.\n2. Choose rotate directions in VGGT node\n3. VGGT estimates the camera orbit and chooses the frames closest to the requested yaw angles.\n4. Cyclic RealBasicVSR upscales the exact selected source frames while preserving their order.\n\n`0°` is always the **first video frame**. Set `clockwise` to match the object's temporal rotation direction."
       ],
       "widgets_values_named": {
-        "text": "### 3. Frame Selection & Preparation\n1. RMBG creates a clean subject cutout.\n2. Choose rotate directions in VGGT node\n3. VGGT estimates the camera orbit and chooses the frames closest to the requested yaw angles.\n4. Cyclic RealBasicVSR upscales the exact selected source frames while preserving their order.\n\n`0°` is always the **first video frame**. Set `clockwise` to match the object's temporal rotation direction."
+        "text": "### 3. Frame Selection & Preparation\n1. BiRefNet creates a clean subject cutout.\n2. Choose rotate directions in VGGT node\n3. VGGT estimates the camera orbit and chooses the frames closest to the requested yaw angles.\n4. Cyclic RealBasicVSR upscales the exact selected source frames while preserving their order.\n\n`0°` is always the **first video frame**. Set `clockwise` to match the object's temporal rotation direction."
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -1830,10 +1793,10 @@
       "title": "5. 3D Mesh Generation",
       "properties": {},
       "widgets_values": [
-        "### 5. 3D Mesh Generation\nOrbit executes the retained Pixal3D MV reconstruction path:\n\n**Sparse Structure → Shape512 → ShapeHR/Cascade → Decode → Mesh reconstruction**\n\nThe tested configuration uses anchored soft occlusion, S4 bridge repair, geometry-aware weighted conditioning, Marigold normals + MoGe depth, and native-resolution DINO detail tiles.\n\nThis example contains only the active reconstruction path used to produce the printable mesh; diagnostic exporters are intentionally omitted."
+        "### 5. Two-pass reconstruction\nSS32 → Shape512 → Cascade 1024 → Decode → Repair → Simplify. Mesh to PGT64 projects this native mesh onto FDG1024 and collects its 64³ parent cells. The second pass uses Shape512 weights with PGT64 and Cascade 1536. Use resolution for Cascade and decode_resolution for direct Raw Shape export."
       ],
       "widgets_values_named": {
-        "text": "### 5. 3D Mesh Generation\nOrbit executes the retained Pixal3D MV reconstruction path:\n\n**Sparse Structure → Shape512 → ShapeHR/Cascade → Decode → Mesh reconstruction**\n\nThe tested configuration uses anchored soft occlusion, S4 bridge repair, geometry-aware weighted conditioning, Marigold normals + MoGe depth, and native-resolution DINO detail tiles.\n\nThis example contains only the active reconstruction path used to produce the printable mesh; diagnostic exporters are intentionally omitted."
+        "text": "### 5. Two-pass reconstruction\nSS32 → Shape512 → Cascade 1024 → Decode → Repair → Simplify. Mesh to PGT64 projects this native mesh onto FDG1024 and collects its 64³ parent cells. The second pass uses Shape512 weights with PGT64 and Cascade 1536. Use resolution for Cascade and decode_resolution for direct Raw Shape export."
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -1857,10 +1820,10 @@
       "title": "6. Output",
       "properties": {},
       "widgets_values": [
-        "### 6. Output\nThe active path converts the decoded mesh to `TRIMESH`, exports it as **PLY**, and sends the exported file to `Preview3D` for a quick visual inspection.\n\nThe example is intentionally focused on **3D-printing geometry**. Optional CGI-oriented cleanup / simplification branches are omitted; any print-specific repair or sculpt cleanup can be performed downstream in the user's preferred mesh tooling."
+        "### 6. Output\nOrbit exports sparse voxels, raw shapes and simplified meshes for both passes under debug/pixal3d. The last mesh path gates cache cleanup. Automatic deletion is off. Set the video, cache and WTiVo paths for your host."
       ],
       "widgets_values_named": {
-        "text": "### 6. Output\nThe active path converts the decoded mesh to `TRIMESH`, exports it as **PLY**, and sends the exported file to `Preview3D` for a quick visual inspection.\n\nThe example is intentionally focused on **3D-printing geometry**. Optional CGI-oriented cleanup / simplification branches are omitted; any print-specific repair or sculpt cleanup can be performed downstream in the user's preferred mesh tooling."
+        "text": "### 6. Output\nOrbit exports sparse voxels, raw shapes and simplified meshes for both passes under debug/pixal3d. The last mesh path gates cache cleanup. Automatic deletion is off. Set the video, cache and WTiVo paths for your host."
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -1932,7 +1895,7 @@
           "name": "FLOAT",
           "type": "FLOAT",
           "links": [
-            2003
+            2046
           ]
         },
         {
@@ -1962,8 +1925,8 @@
       "id": 826,
       "type": "Orbit3DCacheSession",
       "pos": [
-        1507.681919126801,
-        702.9736064066315
+        1514.4149141436726,
+        714.1952733295304
       ],
       "size": [
         270,
@@ -1989,9 +1952,10 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
-        "Node name for S&R": "Orbit3DCacheSession"
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DCacheSession",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
       "widgets_values": [
         "",
@@ -2035,7 +1999,7 @@
           "widget": {
             "name": "fov_x_degrees"
           },
-          "link": 1950
+          "link": 2064
         }
       ],
       "outputs": [
@@ -2048,9 +2012,10 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
-        "Node name for S&R": "Orbit3DMoGeInference"
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DMoGeInference",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
       "widgets_values": [
         30,
@@ -2078,7 +2043,7 @@
       ],
       "size": [
         221.9749969482422,
-        146
+        166
       ],
       "flags": {},
       "order": 36,
@@ -2118,6 +2083,12 @@
           "name": "mask",
           "type": "MASK",
           "link": 1925
+        },
+        {
+          "name": "camera_distance",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": 2067
         }
       ],
       "outputs": [
@@ -2135,9 +2106,10 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
-        "Node name for S&R": "Orbit3DUnifiedViewSpill"
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DUnifiedViewSpill",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       }
     },
     {
@@ -2183,9 +2155,10 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
-        "Node name for S&R": "Orbit3DUnifiedCacheFinalize"
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DUnifiedCacheFinalize",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       }
     },
     {
@@ -2197,7 +2170,7 @@
       ],
       "size": [
         257.8250030517578,
-        138.799570190302
+        146
       ],
       "flags": {},
       "order": 41,
@@ -2240,7 +2213,7 @@
           "name": "cache_session",
           "type": "ORBIT3D_CACHE_SESSION",
           "links": [
-            1939
+            2119
           ]
         },
         {
@@ -2254,58 +2227,20 @@
           "name": "report",
           "type": "STRING",
           "links": []
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
-        "Node name for S&R": "Orbit3DMultiViewCacheOpen",
-        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
-      }
-    },
-    {
-      "id": 844,
-      "type": "Orbit3DCleanupCacheSession",
-      "pos": [
-        5837.1734563605505,
-        693.2819415269485
-      ],
-      "size": [
-        251.54999389648438,
-        79.65756613939948
-      ],
-      "flags": {},
-      "order": 57,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "cache_session",
-          "type": "ORBIT3D_CACHE_SESSION",
-          "link": 1939
         },
         {
-          "name": "after_export",
-          "type": "STRING",
-          "link": 2035
-        }
-      ],
-      "outputs": [
-        {
-          "name": "report",
-          "type": "STRING",
-          "links": []
+          "name": "camera_distance",
+          "type": "FLOAT",
+          "links": [
+            2068
+          ]
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
-        "Node name for S&R": "Orbit3DCleanupCacheSession"
-      },
-      "widgets_values": [
-        true
-      ],
-      "widgets_values_named": {
-        "delete_cache": true
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DMultiViewCacheOpen",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       }
     },
     {
@@ -2332,6 +2267,12 @@
           "name": "cache_session",
           "type": "ORBIT3D_CACHE_SESSION",
           "link": 1963
+        },
+        {
+          "name": "fov",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
         }
       ],
       "outputs": [
@@ -2346,7 +2287,8 @@
           "name": "mmap_batch",
           "type": "IMAGE",
           "links": [
-            1969
+            1969,
+            2041
           ]
         },
         {
@@ -2364,8 +2306,8 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
         "Node name for S&R": "Orbit3DVSRBatchCache",
         "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       }
@@ -2379,7 +2321,7 @@
       ],
       "size": [
         210,
-        58
+        78
       ],
       "flags": {},
       "order": 27,
@@ -2406,11 +2348,16 @@
           "links": [
             1972
           ]
+        },
+        {
+          "name": "fov",
+          "type": "FLOAT",
+          "links": []
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
         "Node name for S&R": "Orbit3DVSRViewAtIndex",
         "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
@@ -2909,7 +2856,7 @@
       ],
       "size": [
         232.04999389648438,
-        326
+        346
       ],
       "flags": {},
       "order": 24,
@@ -2994,6 +2941,12 @@
           "name": "cache_session",
           "type": "ORBIT3D_CACHE_SESSION",
           "link": 2008
+        },
+        {
+          "name": "camera_distance",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": 2066
         }
       ],
       "outputs": [
@@ -3006,8 +2959,8 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
         "Node name for S&R": "Orbit3DLoopContextPack",
         "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       }
@@ -3016,12 +2969,12 @@
       "id": 859,
       "type": "Orbit3DLoopContextUnpack",
       "pos": [
-        1880.437826974573,
-        873.9611570459417
+        1885.5489729030342,
+        909.5208695633611
       ],
       "size": [
         250.5999969482422,
-        326
+        346
       ],
       "flags": {},
       "order": 28,
@@ -3110,7 +3063,7 @@
           "name": "fov",
           "type": "FLOAT",
           "links": [
-            1950
+            2064
           ]
         },
         {
@@ -3147,11 +3100,18 @@
           "links": [
             1955
           ]
+        },
+        {
+          "name": "camera_distance",
+          "type": "FLOAT",
+          "links": [
+            2067
+          ]
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
         "Node name for S&R": "Orbit3DLoopContextUnpack",
         "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       }
@@ -3176,252 +3136,13 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "### 3.6.13 — Akatz static context\\nAll loop-invariant dependencies are packed **once before While Open** and carried through `value4`.\\n\\n- no direct recursive-body link to Prepare Canvas / VGGT FOV / model loaders / CacheSession;\\n- tensors and models are references only — no clone/copy;\\n- FOV is persisted as a tiny scalar in the Orbit cache-session folder and restored after `UnifiedCachePrepare`, so the full context is not pinned downstream.\\n"
+        "### 3.6.13 — Akatz static context\nAll loop-invariant dependencies are packed **once before While Open** and carried through `value4`.\n\n- no direct recursive-body link to Prepare Canvas / VGGT FOV / model loaders / CacheSession;\n- tensors and models are references only — no clone/copy;\n- FOV is persisted as a tiny scalar in the Orbit cache-session folder and restored after `UnifiedCachePrepare`, so the full context is not pinned downstream.\n"
       ],
       "widgets_values_named": {
-        "text": "### 3.6.13 — Akatz static context\\nAll loop-invariant dependencies are packed **once before While Open** and carried through `value4`.\\n\\n- no direct recursive-body link to Prepare Canvas / VGGT FOV / model loaders / CacheSession;\\n- tensors and models are references only — no clone/copy;\\n- FOV is persisted as a tiny scalar in the Orbit cache-session folder and restored after `UnifiedCachePrepare`, so the full context is not pinned downstream.\\n"
+        "text": "### 3.6.13 — Akatz static context\nAll loop-invariant dependencies are packed **once before While Open** and carried through `value4`.\n\n- no direct recursive-body link to Prepare Canvas / VGGT FOV / model loaders / CacheSession;\n- tensors and models are references only — no clone/copy;\n- FOV is persisted as a tiny scalar in the Orbit cache-session folder and restored after `UnifiedCachePrepare`, so the full context is not pinned downstream.\n"
       },
       "color": "#432",
       "bgcolor": "#653"
-    },
-    {
-      "id": 866,
-      "type": "Pixal3DDebugExportMesh",
-      "pos": [
-        5111.555888736403,
-        -226.96083362471578
-      ],
-      "size": [
-        296.3250030517578,
-        146
-      ],
-      "flags": {},
-      "order": 50,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "mesh",
-          "type": "MESHWITHVOXEL",
-          "link": 2019
-        }
-      ],
-      "outputs": [
-        {
-          "name": "path",
-          "type": "STRING",
-          "links": null
-        },
-        {
-          "name": "vertices",
-          "type": "INT",
-          "links": null
-        },
-        {
-          "name": "faces",
-          "type": "INT",
-          "links": null
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "Pixal3DDebugExportMesh"
-      },
-      "widgets_values": [
-        "debug/pixal3d/RAW",
-        "ply",
-        "90 degrees"
-      ],
-      "widgets_values_named": {
-        "filename_prefix": "debug/pixal3d/RAW",
-        "file_format": "ply",
-        "reorient_vertices": "90 degrees"
-      }
-    },
-    {
-      "id": 869,
-      "type": "Pixal3DDebugExportSparse",
-      "pos": [
-        3904.7529244959824,
-        -210.32698045730587
-      ],
-      "size": [
-        353.72499694824216,
-        150
-      ],
-      "flags": {},
-      "order": 44,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "coords",
-          "type": "COORDS",
-          "link": 2022
-        }
-      ],
-      "outputs": [
-        {
-          "name": "path",
-          "type": "STRING",
-          "links": []
-        },
-        {
-          "name": "num_voxels",
-          "type": "INT",
-          "links": []
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "Pixal3DDebugExportSparse"
-      },
-      "widgets_values": [
-        32,
-        "debug/pixal3d/ss_voxels",
-        "ply",
-        "90 degrees"
-      ],
-      "widgets_values_named": {
-        "sparse_structure_resolution": 32,
-        "filename_prefix": "debug/pixal3d/ss_voxels",
-        "file_format": "ply",
-        "reorient_vertices": "90 degrees"
-      }
-    },
-    {
-      "id": 870,
-      "type": "Pixal3DDebugExportShape",
-      "pos": [
-        4316.9023509897115,
-        -229.89092347142946
-      ],
-      "size": [
-        334.09999694824216,
-        194
-      ],
-      "flags": {},
-      "order": 47,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "pipeline",
-          "type": "TRELLIS2PIPELINE",
-          "link": 2024
-        },
-        {
-          "name": "shape_slat",
-          "type": "SHAPE_SLAT",
-          "link": 2023
-        },
-        {
-          "name": "resolution",
-          "type": "INT",
-          "widget": {
-            "name": "resolution"
-          },
-          "link": 2025
-        }
-      ],
-      "outputs": [
-        {
-          "name": "path",
-          "type": "STRING",
-          "links": []
-        },
-        {
-          "name": "vertices",
-          "type": "INT",
-          "links": []
-        },
-        {
-          "name": "faces",
-          "type": "INT",
-          "links": []
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "Pixal3DDebugExportShape"
-      },
-      "widgets_values": [
-        512,
-        "debug/pixal3d/raw_shape",
-        "ply",
-        true,
-        "90 degrees"
-      ],
-      "widgets_values_named": {
-        "resolution": 512,
-        "filename_prefix": "debug/pixal3d/raw_shape",
-        "file_format": "ply",
-        "use_tiled_decoder": true,
-        "reorient_vertices": "90 degrees"
-      }
-    },
-    {
-      "id": 871,
-      "type": "Pixal3DDebugExportShape",
-      "pos": [
-        4723.232708348462,
-        -254.5159802883134
-      ],
-      "size": [
-        334.09999694824216,
-        194
-      ],
-      "flags": {},
-      "order": 49,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "pipeline",
-          "type": "TRELLIS2PIPELINE",
-          "link": 2027
-        },
-        {
-          "name": "shape_slat",
-          "type": "SHAPE_SLAT",
-          "link": 2026
-        },
-        {
-          "name": "resolution",
-          "type": "INT",
-          "widget": {
-            "name": "resolution"
-          },
-          "link": 2028
-        }
-      ],
-      "outputs": [
-        {
-          "name": "path",
-          "type": "STRING",
-          "links": []
-        },
-        {
-          "name": "vertices",
-          "type": "INT",
-          "links": []
-        },
-        {
-          "name": "faces",
-          "type": "INT",
-          "links": []
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "Pixal3DDebugExportShape"
-      },
-      "widgets_values": [
-        512,
-        "debug/pixal3d/HQ_shape",
-        "ply",
-        true,
-        "90 degrees"
-      ],
-      "widgets_values_named": {
-        "resolution": 512,
-        "filename_prefix": "debug/pixal3d/HQ_shape",
-        "file_format": "ply",
-        "use_tiled_decoder": true,
-        "reorient_vertices": "90 degrees"
-      }
     },
     {
       "id": 872,
@@ -3435,13 +3156,13 @@
         174
       ],
       "flags": {},
-      "order": 51,
+      "order": 49,
       "mode": 0,
       "inputs": [
         {
           "name": "mesh",
           "type": "MESHWITHVOXEL",
-          "link": 2031
+          "link": 2100
         }
       ],
       "outputs": [
@@ -3459,21 +3180,22 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
-        "Node name for S&R": "Orbit3DComponentCleanerPLY"
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DComponentCleanerPLY",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
       "widgets_values": [
         "pre",
         512,
-        0.00005,
+        5e-05,
         "/home/ai/wtivo-lab/raw_audit/orbit_raw_component_tool",
         8
       ],
       "widgets_values_named": {
         "stage": "pre",
         "max_faces": 512,
-        "max_area": 0.00005,
+        "max_area": 5e-05,
         "component_tool_path": "/home/ai/wtivo-lab/raw_audit/orbit_raw_component_tool",
         "minimum_mem_available_gib": 8
       }
@@ -3490,7 +3212,7 @@
         318
       ],
       "flags": {},
-      "order": 52,
+      "order": 50,
       "mode": 0,
       "inputs": [
         {
@@ -3514,19 +3236,20 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
-        "Node name for S&R": "Orbit3DWTiVoExternalRunner"
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DWTiVoExternalRunner",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
       "widgets_values": [
         1536,
         2048,
-        12000000,
+        4000000,
         10,
         1.5,
         4,
         40,
-        24,
+        16,
         0,
         8,
         "/home/ai/wtivo-lab/wtivo-src"
@@ -3534,12 +3257,12 @@
       "widgets_values_named": {
         "input_res": 1536,
         "final_res": 2048,
-        "proxy_points": 12000000,
+        "proxy_points": 4000000,
         "lambda_fill": 10,
         "feature_weight": 1.5,
         "threads": 4,
         "memory_limit_gib": 40,
-        "minimum_mem_available_gib": 24,
+        "minimum_mem_available_gib": 16,
         "gpu_index": 0,
         "min_gpu_free_gib": 8,
         "wtivo_root": "/home/ai/wtivo-lab/wtivo-src"
@@ -3557,7 +3280,7 @@
         174
       ],
       "flags": {},
-      "order": 53,
+      "order": 51,
       "mode": 0,
       "inputs": [
         {
@@ -3571,8 +3294,7 @@
           "name": "mesh",
           "type": "MESHWITHVOXEL",
           "links": [
-            2036,
-            2038
+            2036
           ]
         },
         {
@@ -3582,9 +3304,10 @@
         }
       ],
       "properties": {
-        "cnr_id": "comfyui-orbit-to-3d",
-        "ver": "618e1bbcd9e257f142e7707372074f9302542b34",
-        "Node name for S&R": "Orbit3DComponentCleanerPLY"
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DComponentCleanerPLY",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
       "widgets_values": [
         "post",
@@ -3602,60 +3325,6 @@
       }
     },
     {
-      "id": 875,
-      "type": "Pixal3DDebugExportMesh",
-      "pos": [
-        5812.215099597056,
-        479.93693681210596
-      ],
-      "size": [
-        296.3250030517578,
-        146
-      ],
-      "flags": {},
-      "order": 56,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "mesh",
-          "type": "MESHWITHVOXEL",
-          "link": 2037
-        }
-      ],
-      "outputs": [
-        {
-          "name": "path",
-          "type": "STRING",
-          "links": [
-            2035
-          ]
-        },
-        {
-          "name": "vertices",
-          "type": "INT",
-          "links": null
-        },
-        {
-          "name": "faces",
-          "type": "INT",
-          "links": null
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "Pixal3DDebugExportMesh"
-      },
-      "widgets_values": [
-        "MV",
-        "ply",
-        "90 degrees"
-      ],
-      "widgets_values_named": {
-        "filename_prefix": "MV",
-        "file_format": "ply",
-        "reorient_vertices": "90 degrees"
-      }
-    },
-    {
       "id": 876,
       "type": "Trellis2SimplifyMesh",
       "pos": [
@@ -3667,7 +3336,7 @@
         82
       ],
       "flags": {},
-      "order": 54,
+      "order": 52,
       "mode": 0,
       "inputs": [
         {
@@ -3681,7 +3350,8 @@
           "name": "mesh",
           "type": "MESHWITHVOXEL",
           "links": [
-            2037
+            2106,
+            2138
           ]
         }
       ],
@@ -3700,24 +3370,970 @@
       }
     },
     {
-      "id": 877,
-      "type": "Pixal3DDebugExportMesh",
+      "id": 879,
+      "type": "Orbit3DShapeGenerator",
       "pos": [
-        5757.265263678772,
-        -240.52531565569103
+        4153.98556918029,
+        101.467986335114
+      ],
+      "size": [
+        360.0526428222656,
+        614
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "link": 2049
+        },
+        {
+          "name": "coords",
+          "type": "COORDS",
+          "link": 2047
+        },
+        {
+          "name": "pixal3d_mv_views",
+          "shape": 7,
+          "type": "PIXAL3D_MV_VIEWS",
+          "link": 2048
+        },
+        {
+          "name": "sparse_structure_resolution",
+          "shape": 7,
+          "type": "INT",
+          "link": 2144
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shape_slat",
+          "type": "SHAPE_SLAT",
+          "links": [
+            2050,
+            2135
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "links": [
+            2052
+          ]
+        },
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "links": [
+            2051,
+            2136
+          ]
+        },
+        {
+          "name": "decode_resolution",
+          "type": "INT",
+          "links": [
+            2137
+          ]
+        },
+        {
+          "name": "sparse_structure_resolution",
+          "type": "INT",
+          "links": [
+            2121
+          ]
+        },
+        {
+          "name": "num_tokens",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DShapeGenerator",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        512,
+        12,
+        6.5,
+        0.05,
+        4,
+        "euler",
+        0.1,
+        1,
+        false,
+        0,
+        4,
+        1,
+        "inherit",
+        0,
+        "normal+depth",
+        "Marigold",
+        "MoGe",
+        3,
+        "blend",
+        16001
+      ],
+      "widgets_values_named": {
+        "resolution": 512,
+        "shape_steps": 12,
+        "shape_guidance_strength": 6.5,
+        "shape_guidance_rescale": 0.05,
+        "shape_rescale_t": 4,
+        "shape_sampler": "euler",
+        "shape_guidance_interval_start": 0.1,
+        "shape_guidance_interval_end": 1,
+        "verbose": false,
+        "dino_lock": 0,
+        "dino_substeps": 4,
+        "dino_foundation_cap": 1,
+        "shape_seed_mode": "inherit",
+        "shape_seed": 0,
+        "shape512_mode": "normal+depth",
+        "shape512_normals_source": "Marigold",
+        "shape512_depth_source": "MoGe",
+        "detail_tile_grid": 3,
+        "detail_cond_mode": "blend",
+        "ss64_max_tokens": 16001
+      }
+    },
+    {
+      "id": 892,
+      "type": "Orbit3DComponentCleanerPLY",
+      "pos": [
+        5414.276787254762,
+        860.2999002403399
+      ],
+      "size": [
+        357.29999389648435,
+        174
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESHWITHVOXEL",
+          "link": 2118
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESHWITHVOXEL",
+          "links": [
+            2101
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DComponentCleanerPLY",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        "pre",
+        512,
+        5e-05,
+        "/home/ai/wtivo-lab/raw_audit/orbit_raw_component_tool",
+        8
+      ],
+      "widgets_values_named": {
+        "stage": "pre",
+        "max_faces": 512,
+        "max_area": 5e-05,
+        "component_tool_path": "/home/ai/wtivo-lab/raw_audit/orbit_raw_component_tool",
+        "minimum_mem_available_gib": 8
+      }
+    },
+    {
+      "id": 893,
+      "type": "Orbit3DWTiVoExternalRunner",
+      "pos": [
+        5415.587621500595,
+        1158.8239259376453
+      ],
+      "size": [
+        327.7250061035156,
+        318
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESHWITHVOXEL",
+          "link": 2101
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESHWITHVOXEL",
+          "links": [
+            2102
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DWTiVoExternalRunner",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        1536,
+        2048,
+        12000000,
+        10,
+        1.5,
+        4,
+        40,
+        16,
+        0,
+        8,
+        "/home/ai/wtivo-lab/wtivo-src"
+      ],
+      "widgets_values_named": {
+        "input_res": 1536,
+        "final_res": 2048,
+        "proxy_points": 12000000,
+        "lambda_fill": 10,
+        "feature_weight": 1.5,
+        "threads": 4,
+        "memory_limit_gib": 40,
+        "minimum_mem_available_gib": 16,
+        "gpu_index": 0,
+        "min_gpu_free_gib": 8,
+        "wtivo_root": "/home/ai/wtivo-lab/wtivo-src"
+      }
+    },
+    {
+      "id": 894,
+      "type": "Orbit3DComponentCleanerPLY",
+      "pos": [
+        5809.219960531185,
+        877.7511147872738
+      ],
+      "size": [
+        297.29999389648435,
+        174
+      ],
+      "flags": {},
+      "order": 62,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESHWITHVOXEL",
+          "link": 2102
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESHWITHVOXEL",
+          "links": [
+            2103
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DComponentCleanerPLY",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        "post",
+        3000,
+        0.0002,
+        "/home/ai/wtivo-lab/raw_audit/orbit_raw_component_tool",
+        8
+      ],
+      "widgets_values_named": {
+        "stage": "post",
+        "max_faces": 3000,
+        "max_area": 0.0002,
+        "component_tool_path": "/home/ai/wtivo-lab/raw_audit/orbit_raw_component_tool",
+        "minimum_mem_available_gib": 8
+      }
+    },
+    {
+      "id": 895,
+      "type": "Trellis2SimplifyMesh",
+      "pos": [
+        5817.503357871337,
+        1113.2731313831953
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 63,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESHWITHVOXEL",
+          "link": 2103
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESHWITHVOXEL",
+          "links": [
+            2104
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "trellis2",
+        "ver": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+        "Node name for S&R": "Trellis2SimplifyMesh"
+      },
+      "widgets_values": [
+        5000000,
+        "Cumesh"
+      ],
+      "widgets_values_named": {
+        "target_face_num": 5000000,
+        "method": "Cumesh"
+      }
+    },
+    {
+      "id": 896,
+      "type": "Orbit3DExportMesh",
+      "pos": [
+        5807.150180376405,
+        1250.6339747626787
       ],
       "size": [
         296.3250030517578,
         146
       ],
       "flags": {},
-      "order": 55,
+      "order": 64,
       "mode": 0,
       "inputs": [
         {
           "name": "mesh",
           "type": "MESHWITHVOXEL",
-          "link": 2038
+          "link": 2104
+        }
+      ],
+      "outputs": [
+        {
+          "name": "path",
+          "type": "STRING",
+          "links": [
+            2105
+          ]
+        },
+        {
+          "name": "vertices",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "faces",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Orbit3DExportMesh",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        "debug/pixal3d/ss64_mesh",
+        "ply",
+        "None"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "debug/pixal3d/ss64_mesh",
+        "file_format": "ply",
+        "reorient_vertices": "None"
+      }
+    },
+    {
+      "id": 897,
+      "type": "Orbit3DCleanupCacheSession",
+      "pos": [
+        5832.108537139899,
+        1463.9789794775213
+      ],
+      "size": [
+        251.54999389648438,
+        79.65756613939948
+      ],
+      "flags": {},
+      "order": 65,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "cache_session",
+          "type": "ORBIT3D_CACHE_SESSION",
+          "link": 2119
+        },
+        {
+          "name": "after_export",
+          "type": "STRING",
+          "link": 2105
+        }
+      ],
+      "outputs": [
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DCleanupCacheSession",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "delete_cache": false
+      }
+    },
+    {
+      "id": 898,
+      "type": "Orbit3DPixalMeshToPGT64",
+      "pos": [
+        5807.652247137669,
+        510.6330702169871
+      ],
+      "size": [
+        270.8421096801758,
+        142.8678917604807
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESHWITHVOXEL",
+          "link": 2106
+        },
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "link": 2107
+        },
+        {
+          "name": "after_export",
+          "shape": 7,
+          "type": "STRING",
+          "link": 2146
+        }
+      ],
+      "outputs": [
+        {
+          "name": "coords",
+          "type": "COORDS",
+          "slot_index": 0,
+          "links": [
+            2127,
+            2139
+          ]
+        },
+        {
+          "name": "sparse_structure_resolution",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            2128,
+            2140
+          ]
+        },
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "slot_index": 2,
+          "links": [
+            2126
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "slot_index": 3,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Orbit3DPixalMeshToPGT64",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      }
+    },
+    {
+      "id": 901,
+      "type": "Trellis2DecodeLatents",
+      "pos": [
+        4721.073164957731,
+        850.5866562439293
+      ],
+      "size": [
+        270,
+        122
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "link": 2131
+        },
+        {
+          "name": "shape_slat",
+          "type": "SHAPE_SLAT",
+          "link": 2132
+        },
+        {
+          "name": "texture_slat",
+          "shape": 7,
+          "type": "TEXTURE_SLAT",
+          "link": null
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": 2133
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESHWITHVOXEL",
+          "links": [
+            2118
+          ]
+        },
+        {
+          "name": "bvh",
+          "type": "BVH",
+          "links": []
+        },
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "trellis2",
+        "ver": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+        "Node name for S&R": "Trellis2DecodeLatents",
+        "aux_id": "visualbruno/ComfyUI-Trellis2"
+      },
+      "widgets_values": [
+        0,
+        true
+      ],
+      "widgets_values_named": {
+        "resolution": 0,
+        "use_tiled_decoder": true
+      }
+    },
+    {
+      "id": 902,
+      "type": "Orbit3DShapeGenerator",
+      "pos": [
+        3788.81715773112,
+        843.6764370499341
+      ],
+      "size": [
+        360.0526428222656,
+        614
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "link": 2126
+        },
+        {
+          "name": "coords",
+          "type": "COORDS",
+          "link": 2127
+        },
+        {
+          "name": "pixal3d_mv_views",
+          "shape": 7,
+          "type": "PIXAL3D_MV_VIEWS",
+          "link": 2129
+        },
+        {
+          "name": "sparse_structure_resolution",
+          "shape": 7,
+          "type": "INT",
+          "link": 2128
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shape_slat",
+          "type": "SHAPE_SLAT",
+          "links": [
+            2123,
+            2141
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "links": [
+            2124
+          ]
+        },
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "links": [
+            2122,
+            2142
+          ]
+        },
+        {
+          "name": "decode_resolution",
+          "type": "INT",
+          "links": [
+            2143
+          ]
+        },
+        {
+          "name": "sparse_structure_resolution",
+          "type": "INT",
+          "links": [
+            2125
+          ]
+        },
+        {
+          "name": "num_tokens",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DShapeGenerator",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        512,
+        12,
+        6.5,
+        0.05,
+        4,
+        "euler",
+        0.1,
+        1,
+        false,
+        0,
+        4,
+        1,
+        "inherit",
+        0,
+        "normal+depth",
+        "Marigold",
+        "MoGe",
+        3,
+        "blend",
+        16001
+      ],
+      "widgets_values_named": {
+        "resolution": 512,
+        "shape_steps": 12,
+        "shape_guidance_strength": 6.5,
+        "shape_guidance_rescale": 0.05,
+        "shape_rescale_t": 4,
+        "shape_sampler": "euler",
+        "shape_guidance_interval_start": 0.1,
+        "shape_guidance_interval_end": 1,
+        "verbose": false,
+        "dino_lock": 0,
+        "dino_substeps": 4,
+        "dino_foundation_cap": 1,
+        "shape_seed_mode": "inherit",
+        "shape_seed": 0,
+        "shape512_mode": "normal+depth",
+        "shape512_normals_source": "Marigold",
+        "shape512_depth_source": "MoGe",
+        "detail_tile_grid": 3,
+        "detail_cond_mode": "blend",
+        "ss64_max_tokens": 16001
+      }
+    },
+    {
+      "id": 903,
+      "type": "Orbit3DShapeCascadeGenerator",
+      "pos": [
+        4216.453737392528,
+        831.01618758845
+      ],
+      "size": [
+        336,
+        646
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "link": 2122
+        },
+        {
+          "name": "shape_slat",
+          "type": "SHAPE_SLAT",
+          "link": 2123
+        },
+        {
+          "name": "pixal3d_mv_views",
+          "shape": 7,
+          "type": "PIXAL3D_MV_VIEWS",
+          "link": 2130
+        },
+        {
+          "name": "from_resolution",
+          "type": "INT",
+          "widget": {
+            "name": "from_resolution"
+          },
+          "link": 2124
+        },
+        {
+          "name": "sparse_structure_resolution",
+          "type": "INT",
+          "widget": {
+            "name": "sparse_structure_resolution"
+          },
+          "link": 2125
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shape_slat",
+          "type": "SHAPE_SLAT",
+          "links": [
+            2132
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "links": [
+            2133
+          ]
+        },
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "links": [
+            2131
+          ]
+        },
+        {
+          "name": "num_tokens",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "Node name for S&R": "Orbit3DShapeCascadeGenerator",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        512,
+        1536,
+        64,
+        999999,
+        12,
+        6.5,
+        0.05,
+        4,
+        "euler",
+        0.1,
+        1,
+        false,
+        0,
+        4,
+        1,
+        "normal+depth",
+        "Marigold",
+        "MoGe",
+        "inherit",
+        0,
+        "off",
+        "",
+        3
+      ],
+      "widgets_values_named": {
+        "from_resolution": 512,
+        "to_resolution": 1536,
+        "sparse_structure_resolution": 64,
+        "max_num_tokens": 999999,
+        "shape_steps": 12,
+        "shape_guidance_strength": 6.5,
+        "shape_guidance_rescale": 0.05,
+        "shape_rescale_t": 4,
+        "shape_sampler": "euler",
+        "shape_guidance_interval_start": 0.1,
+        "shape_guidance_interval_end": 1,
+        "verbose": false,
+        "dino_lock": 0,
+        "dino_substeps": 4,
+        "dino_foundation_cap": 1,
+        "shape_hr_mode": "normal+depth",
+        "shape_hr_normals_source": "Marigold",
+        "shape_hr_depth_source": "MoGe",
+        "shape_hr_seed_mode": "inherit",
+        "shape_hr_seed": 0,
+        "shape_hr_noise_cache_mode": "off",
+        "shape_hr_noise_cache_path": "",
+        "detail_tile_grid": 3
+      }
+    },
+    {
+      "id": 904,
+      "type": "Orbit3DExportSparseVoxels",
+      "pos": [
+        3848.098406820299,
+        -198.08342356021012
+      ],
+      "size": [
+        352.95262756347654,
+        150
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "coords",
+          "type": "COORDS",
+          "link": 2134
+        },
+        {
+          "name": "sparse_structure_resolution",
+          "type": "INT",
+          "widget": {
+            "name": "sparse_structure_resolution"
+          },
+          "link": 2145
+        }
+      ],
+      "outputs": [
+        {
+          "name": "path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "num_voxels",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Orbit3DExportSparseVoxels",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        32,
+        "debug/pixal3d/ss32",
+        "ply",
+        "None"
+      ],
+      "widgets_values_named": {
+        "sparse_structure_resolution": 32,
+        "filename_prefix": "debug/pixal3d/ss32",
+        "file_format": "ply",
+        "reorient_vertices": "None"
+      }
+    },
+    {
+      "id": 905,
+      "type": "Orbit3DExportRawShape",
+      "pos": [
+        4345.406465015588,
+        -215.52799221870924
+      ],
+      "size": [
+        333.2947296142578,
+        194
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "link": 2136
+        },
+        {
+          "name": "shape_slat",
+          "type": "SHAPE_SLAT",
+          "link": 2135
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": 2137
         }
       ],
       "outputs": [
@@ -3738,16 +4354,212 @@
         }
       ],
       "properties": {
-        "Node name for S&R": "Pixal3DDebugExportMesh"
+        "Node name for S&R": "Orbit3DExportRawShape",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
       },
       "widgets_values": [
-        "debug/pixal3d/Large_Mesh",
+        512,
+        "debug/pixal3d/ss32_shape",
         "ply",
+        true,
+        "None"
+      ],
+      "widgets_values_named": {
+        "resolution": 512,
+        "filename_prefix": "debug/pixal3d/ss32_shape",
+        "file_format": "ply",
+        "use_tiled_decoder": true,
+        "reorient_vertices": "None"
+      }
+    },
+    {
+      "id": 906,
+      "type": "Orbit3DExportMesh",
+      "pos": [
+        6178.458281045669,
+        452.211690938991
+      ],
+      "size": [
+        295.66315307617185,
+        146
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESHWITHVOXEL",
+          "link": 2138
+        }
+      ],
+      "outputs": [
+        {
+          "name": "path",
+          "type": "STRING",
+          "links": [
+            2146
+          ]
+        },
+        {
+          "name": "vertices",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "faces",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Orbit3DExportMesh",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        "debug/pixal3d/ss32_mesh",
+        "ply",
+        "None"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "debug/pixal3d/ss32_mesh",
+        "file_format": "ply",
+        "reorient_vertices": "None"
+      }
+    },
+    {
+      "id": 907,
+      "type": "Orbit3DExportSparseVoxels",
+      "pos": [
+        6163.381598723823,
+        690.6209982999288
+      ],
+      "size": [
+        352.95262756347654,
+        150
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "coords",
+          "type": "COORDS",
+          "link": 2139
+        },
+        {
+          "name": "sparse_structure_resolution",
+          "type": "INT",
+          "widget": {
+            "name": "sparse_structure_resolution"
+          },
+          "link": 2140
+        }
+      ],
+      "outputs": [
+        {
+          "name": "path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "num_voxels",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Orbit3DExportSparseVoxels",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        64,
+        "debug/pixal3d/ss64",
+        "ply",
+        "None"
+      ],
+      "widgets_values_named": {
+        "sparse_structure_resolution": 64,
+        "filename_prefix": "debug/pixal3d/ss64",
+        "file_format": "ply",
+        "reorient_vertices": "None"
+      }
+    },
+    {
+      "id": 908,
+      "type": "Orbit3DExportRawShape",
+      "pos": [
+        3810.439350363771,
+        1553.5763766283062
+      ],
+      "size": [
+        333.2947296142578,
+        194
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pipeline",
+          "type": "TRELLIS2PIPELINE",
+          "link": 2142
+        },
+        {
+          "name": "shape_slat",
+          "type": "SHAPE_SLAT",
+          "link": 2141
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": 2143
+        }
+      ],
+      "outputs": [
+        {
+          "name": "path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "vertices",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "faces",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Orbit3DExportRawShape",
+        "cnr_id": "orbit-to-3d",
+        "ver": "0.1.2",
+        "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+      },
+      "widgets_values": [
+        1024,
+        "debug/pixal3d/ss64_shape",
+        "ply",
+        true,
         "90 degrees"
       ],
       "widgets_values_named": {
-        "filename_prefix": "debug/pixal3d/Large_Mesh",
+        "resolution": 1024,
+        "filename_prefix": "debug/pixal3d/ss64_shape",
         "file_format": "ply",
+        "use_tiled_decoder": true,
         "reorient_vertices": "90 degrees"
       }
     }
@@ -3760,46 +4572,6 @@
       35,
       0,
       "TRELLIS2PIPELINE"
-    ],
-    [
-      73,
-      35,
-      2,
-      36,
-      0,
-      "TRELLIS2PIPELINE"
-    ],
-    [
-      75,
-      35,
-      0,
-      36,
-      1,
-      "COORDS"
-    ],
-    [
-      77,
-      36,
-      2,
-      37,
-      0,
-      "TRELLIS2PIPELINE"
-    ],
-    [
-      79,
-      36,
-      0,
-      37,
-      1,
-      "SHAPE_SLAT"
-    ],
-    [
-      80,
-      36,
-      1,
-      37,
-      3,
-      "INT"
     ],
     [
       84,
@@ -3898,27 +4670,11 @@
       "STRING"
     ],
     [
-      1804,
-      799,
-      0,
-      36,
-      2,
-      "PIXAL3D_MV_VIEWS"
-    ],
-    [
       1805,
       799,
       0,
       35,
       1,
-      "PIXAL3D_MV_VIEWS"
-    ],
-    [
-      1806,
-      799,
-      0,
-      37,
-      2,
       "PIXAL3D_MV_VIEWS"
     ],
     [
@@ -4072,14 +4828,6 @@
       799,
       7,
       "ORBIT3D_VIEW_CACHE"
-    ],
-    [
-      1939,
-      843,
-      3,
-      844,
-      0,
-      "ORBIT3D_CACHE_SESSION"
     ],
     [
       1940,
@@ -4403,8 +5151,8 @@
     ],
     [
       2003,
-      815,
-      0,
+      784,
+      10,
       858,
       10,
       "FLOAT"
@@ -4466,46 +5214,6 @@
       "ORBIT3D_LOOP_STATIC_CONTEXT"
     ],
     [
-      81,
-      35,
-      1,
-      37,
-      4,
-      "INT"
-    ],
-    [
-      1946,
-      859,
-      6,
-      579,
-      3,
-      "INT"
-    ],
-    [
-      1947,
-      859,
-      7,
-      579,
-      4,
-      "INT"
-    ],
-    [
-      1960,
-      859,
-      6,
-      603,
-      3,
-      "INT"
-    ],
-    [
-      1961,
-      859,
-      7,
-      603,
-      4,
-      "INT"
-    ],
-    [
       1931,
       843,
       1,
@@ -4520,14 +5228,6 @@
       799,
       5,
       "ORBIT3D_MARIGOLD_CACHE"
-    ],
-    [
-      1950,
-      859,
-      10,
-      827,
-      2,
-      "FLOAT"
     ],
     [
       1984,
@@ -4562,78 +5262,6 @@
       "ORBIT3D_LOOP_STATIC_CONTEXT"
     ],
     [
-      2019,
-      38,
-      0,
-      866,
-      0,
-      "MESHWITHVOXEL"
-    ],
-    [
-      2022,
-      35,
-      0,
-      869,
-      0,
-      "COORDS"
-    ],
-    [
-      2023,
-      36,
-      0,
-      870,
-      1,
-      "SHAPE_SLAT"
-    ],
-    [
-      2024,
-      36,
-      2,
-      870,
-      0,
-      "TRELLIS2PIPELINE"
-    ],
-    [
-      2025,
-      36,
-      1,
-      870,
-      2,
-      "INT"
-    ],
-    [
-      2026,
-      37,
-      0,
-      871,
-      1,
-      "SHAPE_SLAT"
-    ],
-    [
-      2027,
-      37,
-      2,
-      871,
-      0,
-      "TRELLIS2PIPELINE"
-    ],
-    [
-      2028,
-      37,
-      1,
-      871,
-      2,
-      "INT"
-    ],
-    [
-      2031,
-      38,
-      0,
-      872,
-      0,
-      "MESHWITHVOXEL"
-    ],
-    [
       2032,
       872,
       0,
@@ -4650,14 +5278,6 @@
       "MESHWITHVOXEL"
     ],
     [
-      2035,
-      875,
-      0,
-      844,
-      1,
-      "STRING"
-    ],
-    [
       2036,
       874,
       0,
@@ -4666,20 +5286,340 @@
       "MESHWITHVOXEL"
     ],
     [
-      2037,
-      876,
+      2041,
+      850,
+      1,
+      784,
+      1,
+      "IMAGE"
+    ],
+    [
+      2042,
+      801,
       0,
-      875,
+      784,
+      2,
+      "STRING"
+    ],
+    [
+      2046,
+      815,
+      0,
+      784,
+      3,
+      "FLOAT"
+    ],
+    [
+      1946,
+      859,
+      6,
+      579,
+      3,
+      "INT"
+    ],
+    [
+      1947,
+      859,
+      7,
+      579,
+      4,
+      "INT"
+    ],
+    [
+      1960,
+      859,
+      6,
+      603,
+      3,
+      "INT"
+    ],
+    [
+      1961,
+      859,
+      7,
+      603,
+      4,
+      "INT"
+    ],
+    [
+      2047,
+      35,
+      0,
+      879,
+      1,
+      "COORDS"
+    ],
+    [
+      2048,
+      799,
+      0,
+      879,
+      2,
+      "PIXAL3D_MV_VIEWS"
+    ],
+    [
+      2049,
+      35,
+      2,
+      879,
+      0,
+      "TRELLIS2PIPELINE"
+    ],
+    [
+      2050,
+      879,
+      0,
+      37,
+      1,
+      "SHAPE_SLAT"
+    ],
+    [
+      2051,
+      879,
+      2,
+      37,
+      0,
+      "TRELLIS2PIPELINE"
+    ],
+    [
+      2052,
+      879,
+      1,
+      37,
+      3,
+      "INT"
+    ],
+    [
+      2053,
+      799,
+      0,
+      37,
+      2,
+      "PIXAL3D_MV_VIEWS"
+    ],
+    [
+      2064,
+      859,
+      10,
+      827,
+      2,
+      "FLOAT"
+    ],
+    [
+      2066,
+      784,
+      11,
+      858,
+      16,
+      "FLOAT"
+    ],
+    [
+      2067,
+      859,
+      16,
+      829,
+      7,
+      "FLOAT"
+    ],
+    [
+      2068,
+      843,
+      6,
+      799,
+      11,
+      "FLOAT"
+    ],
+    [
+      2070,
+      721,
+      1,
+      784,
+      4,
+      "STRING"
+    ],
+    [
+      2100,
+      38,
+      0,
+      872,
       0,
       "MESHWITHVOXEL"
     ],
     [
-      2038,
-      874,
+      2101,
+      892,
       0,
-      877,
+      893,
       0,
       "MESHWITHVOXEL"
+    ],
+    [
+      2102,
+      893,
+      0,
+      894,
+      0,
+      "MESHWITHVOXEL"
+    ],
+    [
+      2103,
+      894,
+      0,
+      895,
+      0,
+      "MESHWITHVOXEL"
+    ],
+    [
+      2104,
+      895,
+      0,
+      896,
+      0,
+      "MESHWITHVOXEL"
+    ],
+    [
+      2105,
+      896,
+      0,
+      897,
+      1,
+      "STRING"
+    ],
+    [
+      2106,
+      876,
+      0,
+      898,
+      0,
+      "MESHWITHVOXEL"
+    ],
+    [
+      2107,
+      38,
+      2,
+      898,
+      1,
+      "TRELLIS2PIPELINE"
+    ],
+    [
+      2118,
+      901,
+      0,
+      892,
+      0,
+      "MESHWITHVOXEL"
+    ],
+    [
+      2119,
+      843,
+      3,
+      897,
+      0,
+      "ORBIT3D_CACHE_SESSION"
+    ],
+    [
+      2121,
+      879,
+      4,
+      37,
+      4,
+      "INT"
+    ],
+    [
+      2122,
+      902,
+      2,
+      903,
+      0,
+      "TRELLIS2PIPELINE"
+    ],
+    [
+      2123,
+      902,
+      0,
+      903,
+      1,
+      "SHAPE_SLAT"
+    ],
+    [
+      2124,
+      902,
+      1,
+      903,
+      3,
+      "INT"
+    ],
+    [
+      2125,
+      902,
+      4,
+      903,
+      4,
+      "INT"
+    ],
+    [
+      2126,
+      898,
+      2,
+      902,
+      0,
+      "TRELLIS2PIPELINE"
+    ],
+    [
+      2127,
+      898,
+      0,
+      902,
+      1,
+      "COORDS"
+    ],
+    [
+      2128,
+      898,
+      1,
+      902,
+      3,
+      "INT"
+    ],
+    [
+      2129,
+      799,
+      0,
+      902,
+      2,
+      "PIXAL3D_MV_VIEWS"
+    ],
+    [
+      2130,
+      799,
+      0,
+      903,
+      2,
+      "PIXAL3D_MV_VIEWS"
+    ],
+    [
+      2131,
+      903,
+      2,
+      901,
+      0,
+      "TRELLIS2PIPELINE"
+    ],
+    [
+      2132,
+      903,
+      0,
+      901,
+      1,
+      "SHAPE_SLAT"
+    ],
+    [
+      2133,
+      903,
+      1,
+      901,
+      3,
+      "INT"
     ],
     [
       1821,
@@ -4728,6 +5668,110 @@
       856,
       1,
       "*"
+    ],
+    [
+      2134,
+      35,
+      0,
+      904,
+      0,
+      "COORDS"
+    ],
+    [
+      2135,
+      879,
+      0,
+      905,
+      1,
+      "SHAPE_SLAT"
+    ],
+    [
+      2136,
+      879,
+      2,
+      905,
+      0,
+      "TRELLIS2PIPELINE"
+    ],
+    [
+      2137,
+      879,
+      3,
+      905,
+      2,
+      "INT"
+    ],
+    [
+      2138,
+      876,
+      0,
+      906,
+      0,
+      "MESHWITHVOXEL"
+    ],
+    [
+      2139,
+      898,
+      0,
+      907,
+      0,
+      "COORDS"
+    ],
+    [
+      2140,
+      898,
+      1,
+      907,
+      1,
+      "INT"
+    ],
+    [
+      2141,
+      902,
+      0,
+      908,
+      1,
+      "SHAPE_SLAT"
+    ],
+    [
+      2142,
+      902,
+      2,
+      908,
+      0,
+      "TRELLIS2PIPELINE"
+    ],
+    [
+      2143,
+      902,
+      3,
+      908,
+      2,
+      "INT"
+    ],
+    [
+      2144,
+      35,
+      1,
+      879,
+      3,
+      "INT"
+    ],
+    [
+      2145,
+      35,
+      1,
+      904,
+      1,
+      "INT"
+    ],
+    [
+      2146,
+      906,
+      0,
+      898,
+      2,
+      "STRING"
     ]
   ],
   "groups": [
@@ -4811,8 +5855,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 6,
-          "lastNodeId": 877,
-          "lastLinkId": 2038,
+          "lastNodeId": 908,
+          "lastLinkId": 2143,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -5150,8 +6194,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 6,
-          "lastNodeId": 877,
-          "lastLinkId": 2038,
+          "lastNodeId": 908,
+          "lastLinkId": 2143,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -5681,8 +6725,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 6,
-          "lastNodeId": 877,
-          "lastLinkId": 2038,
+          "lastNodeId": 908,
+          "lastLinkId": 2143,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -6749,11 +7793,11 @@
         "version": 1,
         "state": {
           "lastGroupId": 6,
-          "lastNodeId": 877,
-          "lastLinkId": 2038,
+          "lastNodeId": 908,
+          "lastLinkId": 2143,
           "lastRerouteId": 0
         },
-        "revision": 0,
+        "revision": 1,
         "config": {},
         "name": "New Subgraph",
         "inputNode": {
@@ -6761,8 +7805,8 @@
           "bounding": [
             -5991.169310525622,
             26.29286688381484,
-            128,
-            68
+            155.25,
+            148
           ]
         },
         "outputNode": {
@@ -6770,8 +7814,8 @@
           "bounding": [
             -4915.123384179095,
             -63.70713311618516,
-            128,
-            228
+            172.5749969482422,
+            288
           ]
         },
         "inputs": [
@@ -6784,8 +7828,59 @@
             ],
             "localized_name": "изображение",
             "pos": [
-              -5887.169310525622,
+              -5859.919310525622,
               50.29286688381484
+            ]
+          },
+          {
+            "id": "orbit-axis-mmap-input",
+            "name": "mmap_batch",
+            "type": "IMAGE",
+            "linkIds": [
+              2039
+            ],
+            "localized_name": "mmap_batch",
+            "pos": [
+              -5859.919310525622,
+              70.29286688381484
+            ]
+          },
+          {
+            "id": "orbit-axis-azimuths-input",
+            "name": "azimuths",
+            "type": "STRING",
+            "linkIds": [
+              2040
+            ],
+            "localized_name": "azimuths",
+            "pos": [
+              -5859.919310525622,
+              90.29286688381484
+            ]
+          },
+          {
+            "id": "orbit-axis-fov-input",
+            "name": "fov_deg",
+            "type": "FLOAT",
+            "linkIds": [
+              2044
+            ],
+            "localized_name": "fov_deg",
+            "pos": [
+              -5859.919310525622,
+              110.29286688381484
+            ]
+          },
+          {
+            "id": "aece9e5e-ee02-42dc-b26b-348a4b39d485",
+            "name": "camera_calibration",
+            "type": "STRING",
+            "linkIds": [
+              2069
+            ],
+            "pos": [
+              -5859.919310525622,
+              130.29286688381484
             ]
           }
         ],
@@ -6913,6 +8008,46 @@
               -4891.123384179095,
               120.29286688381484
             ]
+          },
+          {
+            "id": "orbit-axis-report-output",
+            "name": "STRING",
+            "type": "STRING",
+            "linkIds": [
+              2043
+            ],
+            "localized_name": "Axis calibration report",
+            "label": "Axis calibration report",
+            "pos": [
+              -4891.123384179095,
+              140.29286688381484
+            ]
+          },
+          {
+            "id": "orbit-axis-canvas-fov-output",
+            "name": "FLOAT",
+            "type": "FLOAT",
+            "linkIds": [
+              2045
+            ],
+            "localized_name": "Canvas FOV",
+            "label": "Canvas FOV",
+            "pos": [
+              -4891.123384179095,
+              160.29286688381484
+            ]
+          },
+          {
+            "id": "55cea979-0672-4824-a743-1609343cbd7c",
+            "name": "camera_distance",
+            "type": "FLOAT",
+            "linkIds": [
+              2065
+            ],
+            "pos": [
+              -4891.123384179095,
+              180.29286688381484
+            ]
           }
         ],
         "widgets": [],
@@ -6983,8 +8118,8 @@
             "id": 596,
             "type": "EmptyImage",
             "pos": [
-              -5555.193195851965,
-              218.627826833845
+              -5551.7427796187,
+              70.65751910899422
             ],
             "size": [
               270,
@@ -7204,8 +8339,8 @@
             "id": 715,
             "type": "ImageFromBatch",
             "pos": [
-              -5544.2152676126525,
-              -225.18754379605417
+              -5824.710318534123,
+              242.921375135214
             ],
             "size": [
               270,
@@ -7285,241 +8420,18 @@
             }
           },
           {
-            "id": 816,
-            "type": "ComfyMathExpression",
-            "pos": [
-              -5526.66605358844,
-              141.43006103537456
-            ],
-            "size": [
-              400,
-              200
-            ],
-            "flags": {
-              "collapsed": true
-            },
-            "order": 7,
-            "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "a",
-                "name": "values.a",
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": 1848
-              },
-              {
-                "localized_name": "b",
-                "name": "values.b",
-                "shape": 7,
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": 1849
-              },
-              {
-                "localized_name": "c",
-                "name": "values.c",
-                "shape": 7,
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": null
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "ПЛАВАЮЩИЙ",
-                "name": "FLOAT",
-                "type": "FLOAT",
-                "links": null
-              },
-              {
-                "localized_name": "ЦЕЛОЕ",
-                "name": "INT",
-                "type": "INT",
-                "links": [
-                  1829,
-                  1830,
-                  1831,
-                  1832,
-                  1833,
-                  1834,
-                  1835,
-                  1836
-                ]
-              },
-              {
-                "localized_name": "BOOL",
-                "name": "BOOL",
-                "type": "BOOLEAN",
-                "links": null
-              }
-            ],
-            "properties": {
-              "cnr_id": "comfy-core",
-              "ver": "0.42.3",
-              "Node name for S&R": "ComfyMathExpression"
-            },
-            "widgets_values": [
-              "max(a, b)"
-            ],
-            "widgets_values_named": {
-              "expression": "max(a, b)"
-            }
-          },
-          {
-            "id": 817,
-            "type": "ComfyMathExpression",
-            "pos": [
-              -5524.407888312968,
-              90.99421709061009
-            ],
-            "size": [
-              400,
-              200
-            ],
-            "flags": {
-              "collapsed": true
-            },
-            "order": 8,
-            "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "a",
-                "name": "values.a",
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": 1846
-              },
-              {
-                "localized_name": "b",
-                "name": "values.b",
-                "shape": 7,
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": 1847
-              },
-              {
-                "localized_name": "c",
-                "name": "values.c",
-                "shape": 7,
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": null
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "ПЛАВАЮЩИЙ",
-                "name": "FLOAT",
-                "type": "FLOAT",
-                "links": null
-              },
-              {
-                "localized_name": "ЦЕЛОЕ",
-                "name": "INT",
-                "type": "INT",
-                "links": [
-                  1837
-                ]
-              },
-              {
-                "localized_name": "BOOL",
-                "name": "BOOL",
-                "type": "BOOLEAN",
-                "links": null
-              }
-            ],
-            "properties": {
-              "cnr_id": "comfy-core",
-              "ver": "0.42.3",
-              "Node name for S&R": "ComfyMathExpression"
-            },
-            "widgets_values": [
-              "(max(a, b)-b)/2"
-            ],
-            "widgets_values_named": {
-              "expression": "(max(a, b)-b)/2"
-            }
-          },
-          {
-            "id": 818,
-            "type": "ComfyMathExpression",
-            "pos": [
-              -5521.3967715507715,
-              36.04169800255742
-            ],
-            "size": [
-              400,
-              200
-            ],
-            "flags": {
-              "collapsed": true
-            },
-            "order": 9,
-            "mode": 0,
-            "inputs": [
-              {
-                "localized_name": "a",
-                "name": "values.a",
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": 1844
-              },
-              {
-                "localized_name": "b",
-                "name": "values.b",
-                "shape": 7,
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": 1845
-              },
-              {
-                "localized_name": "c",
-                "name": "values.c",
-                "shape": 7,
-                "type": "FLOAT,INT,BOOLEAN",
-                "link": null
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "ПЛАВАЮЩИЙ",
-                "name": "FLOAT",
-                "type": "FLOAT",
-                "links": null
-              },
-              {
-                "localized_name": "ЦЕЛОЕ",
-                "name": "INT",
-                "type": "INT",
-                "links": [
-                  1842
-                ]
-              },
-              {
-                "localized_name": "BOOL",
-                "name": "BOOL",
-                "type": "BOOLEAN",
-                "links": null
-              }
-            ],
-            "properties": {
-              "cnr_id": "comfy-core",
-              "ver": "0.42.3",
-              "Node name for S&R": "ComfyMathExpression"
-            },
-            "widgets_values": [
-              "(max(a, b)-a)/2"
-            ],
-            "widgets_values_named": {
-              "expression": "(max(a, b)-a)/2"
-            }
-          },
-          {
             "id": 819,
             "type": "GetImageSize",
             "pos": [
-              -5531.569845729871,
-              -77.62708105973623
+              -5520.054675719219,
+              -57.62708105973624
             ],
             "size": [
               224.62500610351563,
               66
             ],
             "flags": {},
-            "order": 10,
+            "order": 7,
             "mode": 0,
             "inputs": [
               {
@@ -7535,9 +8447,6 @@
                 "name": "width",
                 "type": "INT",
                 "links": [
-                  1844,
-                  1846,
-                  1848,
                   1850
                 ]
               },
@@ -7546,9 +8455,6 @@
                 "name": "height",
                 "type": "INT",
                 "links": [
-                  1845,
-                  1847,
-                  1849,
                   1851
                 ]
               },
@@ -7563,6 +8469,151 @@
               "cnr_id": "comfy-core",
               "ver": "0.42.3",
               "Node name for S&R": "GetImageSize"
+            }
+          },
+          {
+            "id": 878,
+            "type": "Orbit3DAxisBBoxCanvas",
+            "pos": [
+              -5834.198787582695,
+              -272.2872577149957
+            ],
+            "size": [
+              325,
+              410
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "link": 2039
+              },
+              {
+                "localized_name": "azimuths",
+                "name": "azimuths",
+                "type": "STRING",
+                "link": 2040
+              },
+              {
+                "localized_name": "fov_deg",
+                "name": "fov_deg",
+                "type": "FLOAT",
+                "link": 2044
+              },
+              {
+                "localized_name": "camera_calibration",
+                "name": "camera_calibration",
+                "shape": 7,
+                "type": "STRING",
+                "link": 2069
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "canvas_size",
+                "name": "canvas_size",
+                "type": "INT",
+                "links": [
+                  1829,
+                  1830,
+                  1831,
+                  1832,
+                  1833,
+                  1834,
+                  1835,
+                  1836
+                ]
+              },
+              {
+                "localized_name": "x_offset",
+                "name": "x_offset",
+                "type": "INT",
+                "links": [
+                  1842
+                ]
+              },
+              {
+                "localized_name": "y_offset",
+                "name": "y_offset",
+                "type": "INT",
+                "links": [
+                  1837
+                ]
+              },
+              {
+                "localized_name": "axis_x_px",
+                "name": "axis_x_px",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "axis_delta_px",
+                "name": "axis_delta_px",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "report",
+                "name": "report",
+                "type": "STRING",
+                "links": [
+                  2043
+                ]
+              },
+              {
+                "localized_name": "canvas_fov_deg",
+                "name": "canvas_fov_deg",
+                "type": "FLOAT",
+                "links": [
+                  2045
+                ]
+              },
+              {
+                "localized_name": "camera_distance",
+                "name": "camera_distance",
+                "type": "FLOAT",
+                "links": [
+                  2065
+                ]
+              },
+              {
+                "localized_name": "distance_report",
+                "name": "distance_report",
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "cnr_id": "orbit-to-3d",
+              "ver": "0.1.2",
+              "Node name for S&R": "Orbit3DAxisBBoxCanvas",
+              "aux_id": "mefisure-create/ComfyUI-OrbitTo3D"
+            },
+            "widgets_values": [
+              "bbox_opposite_pairs",
+              0.5,
+              1,
+              "32",
+              true,
+              "bbox_auto",
+              0.98,
+              1,
+              "128"
+            ],
+            "widgets_values_named": {
+              "mode": "bbox_opposite_pairs",
+              "alpha_threshold": 0.5,
+              "opposite_tolerance_deg": 1,
+              "canvas_alignment": "32",
+              "correct_canvas_fov": true,
+              "distance_mode": "bbox_auto",
+              "canonical_extent": 0.98,
+              "mesh_scale": 1,
+              "hull_resolution": "128"
             }
           }
         ],
@@ -7634,47 +8685,47 @@
           },
           {
             "id": 1829,
-            "origin_id": 816,
-            "origin_slot": 1,
+            "origin_id": 878,
+            "origin_slot": 0,
             "target_id": 783,
             "target_slot": 0,
             "type": "INT"
           },
           {
             "id": 1830,
-            "origin_id": 816,
-            "origin_slot": 1,
+            "origin_id": 878,
+            "origin_slot": 0,
             "target_id": 783,
             "target_slot": 1,
             "type": "INT"
           },
           {
             "id": 1835,
-            "origin_id": 816,
-            "origin_slot": 1,
+            "origin_id": 878,
+            "origin_slot": 0,
             "target_id": 596,
             "target_slot": 0,
             "type": "INT"
           },
           {
             "id": 1836,
-            "origin_id": 816,
-            "origin_slot": 1,
+            "origin_id": 878,
+            "origin_slot": 0,
             "target_id": 596,
             "target_slot": 1,
             "type": "INT"
           },
           {
             "id": 1837,
-            "origin_id": 817,
-            "origin_slot": 1,
+            "origin_id": 878,
+            "origin_slot": 2,
             "target_id": -20,
             "target_slot": 3,
             "type": "INT"
           },
           {
             "id": 1842,
-            "origin_id": 818,
+            "origin_id": 878,
             "origin_slot": 1,
             "target_id": -20,
             "target_slot": 2,
@@ -7705,84 +8756,92 @@
             "type": "INT"
           },
           {
-            "id": 1831,
-            "origin_id": 816,
+            "id": 2039,
+            "origin_id": -10,
             "origin_slot": 1,
+            "target_id": 878,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 2040,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 878,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 2044,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 878,
+            "target_slot": 2,
+            "type": "FLOAT"
+          },
+          {
+            "id": 2043,
+            "origin_id": 878,
+            "origin_slot": 5,
+            "target_id": -20,
+            "target_slot": 9,
+            "type": "STRING"
+          },
+          {
+            "id": 2045,
+            "origin_id": 878,
+            "origin_slot": 6,
+            "target_id": -20,
+            "target_slot": 10,
+            "type": "FLOAT"
+          },
+          {
+            "id": 1831,
+            "origin_id": 878,
+            "origin_slot": 0,
             "target_id": 779,
             "target_slot": 0,
             "type": "INT"
           },
           {
             "id": 1832,
-            "origin_id": 816,
-            "origin_slot": 1,
+            "origin_id": 878,
+            "origin_slot": 0,
             "target_id": 779,
             "target_slot": 1,
             "type": "INT"
           },
           {
             "id": 1833,
-            "origin_id": 816,
-            "origin_slot": 1,
+            "origin_id": 878,
+            "origin_slot": 0,
             "target_id": 781,
             "target_slot": 0,
             "type": "INT"
           },
           {
             "id": 1834,
-            "origin_id": 816,
-            "origin_slot": 1,
+            "origin_id": 878,
+            "origin_slot": 0,
             "target_id": 781,
             "target_slot": 1,
             "type": "INT"
           },
           {
-            "id": 1848,
-            "origin_id": 819,
-            "origin_slot": 0,
-            "target_id": 816,
-            "target_slot": 0,
-            "type": "INT"
+            "id": 2065,
+            "origin_id": 878,
+            "origin_slot": 7,
+            "target_id": -20,
+            "target_slot": 11,
+            "type": "FLOAT"
           },
           {
-            "id": 1849,
-            "origin_id": 819,
-            "origin_slot": 1,
-            "target_id": 816,
-            "target_slot": 1,
-            "type": "INT"
-          },
-          {
-            "id": 1846,
-            "origin_id": 819,
-            "origin_slot": 0,
-            "target_id": 817,
-            "target_slot": 0,
-            "type": "INT"
-          },
-          {
-            "id": 1847,
-            "origin_id": 819,
-            "origin_slot": 1,
-            "target_id": 817,
-            "target_slot": 1,
-            "type": "INT"
-          },
-          {
-            "id": 1844,
-            "origin_id": 819,
-            "origin_slot": 0,
-            "target_id": 818,
-            "target_slot": 0,
-            "type": "INT"
-          },
-          {
-            "id": 1845,
-            "origin_id": 819,
-            "origin_slot": 1,
-            "target_id": 818,
-            "target_slot": 1,
-            "type": "INT"
+            "id": 2069,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 878,
+            "target_slot": 3,
+            "type": "STRING"
           }
         ],
         "extra": {}
@@ -7797,13 +8856,12 @@
     "VHS_MetadataImage": true,
     "VHS_KeepIntermediate": true,
     "ds": {
-      "scale": 0.4021899810176386,
+      "scale": 1.052465356389416,
       "offset": [
-        590.1722413659177,
-        586.8088094482366
+        -5188.256177493531,
+        -818.4707894961793
       ]
-    },
-    "orbit3d_patch": "3.6.10 VSR mmap batch: one file-backed storage; no per-iteration Image Ref loader"
+    }
   },
   "version": 0.4
 }

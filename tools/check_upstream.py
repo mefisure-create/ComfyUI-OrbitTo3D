@@ -5,6 +5,7 @@ The checker reports upstream changes only for files/symbols retained by Orbit.
 It never merges or edits source code.
 """
 from __future__ import annotations
+from functools import lru_cache
 import argparse, ast, hashlib, json, subprocess, sys
 from pathlib import Path
 
@@ -17,9 +18,15 @@ def run_git(repo: Path, *args: str, check=True) -> str:
         raise RuntimeError(f"git {' '.join(args)} failed:\n{p.stderr.strip()}")
     return p.stdout
 
+@lru_cache(maxsize=4)
+def tracked_paths(repo: Path, ref: str):
+    return set(run_git(repo, 'ls-tree', '-r', '--name-only', '-z', ref).split('\0'))
+
+@lru_cache(maxsize=None)
 def git_file(repo: Path, ref: str, path: str):
-    p=subprocess.run(["git","-C",str(repo),"show",f"{ref}:{path}"],text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
-    return p.stdout if p.returncode == 0 else None
+    if path not in tracked_paths(repo, ref):
+        return None
+    return run_git(repo, 'show', f'{ref}:{path}')
 
 def sha_text(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()
@@ -67,7 +74,12 @@ def main():
     # File-level contract: especially important for upstream-verbatim files.
     for item in data['tracked_upstream_files']:
         path=item['path']; mode=item['mode']
-        a=git_file(repo,base,path); b=git_file(repo,args.target,path)
+        local_path = ROOT / path
+        if not local_path.is_file():
+            findings.append(dict(kind='local', status='LOCAL_FILE_MISSING', path=path))
+        elif hashlib.sha256(local_path.read_bytes()).hexdigest() != item['local_sha256']:
+            findings.append(dict(kind='local', status='LOCAL_DRIFT', path=path))
+        a=git_file(repo,base,path); b=git_file(repo,target_sha,path)
         if a is None and b is None: status='ABSENT_BOTH'
         elif a is None: status='NEW_UPSTREAM_FILE'
         elif b is None: status='REMOVED_UPSTREAM_FILE'
@@ -80,7 +92,7 @@ def main():
     for item in data['tracked_symbols']:
         path=item['path']; symbol=item['symbol']
         if path not in cache:
-            cache[path]=(git_file(repo,base,path),git_file(repo,args.target,path))
+            cache[path]=(git_file(repo,base,path),git_file(repo,target_sha,path))
         old,new=cache[path]
         ah=find_symbol(old,symbol); bh=find_symbol(new,symbol)
         if ah is None and bh is None: status='ABSENT_BOTH'
@@ -112,6 +124,9 @@ def main():
     report={'base':base,'target_ref':args.target,'target_commit':target_sha,'findings':findings}
     if args.json_report:
         args.json_report.write_text(json.dumps(report,indent=2)+'\n')
+    if any(item['kind'] == 'local' for item in findings):
+        print('Local Orbit contract failed.', file=sys.stderr)
+        return 1
     if findings and args.fail_on_change: return 2
     return 0
 

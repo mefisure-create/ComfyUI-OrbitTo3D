@@ -1,5 +1,21 @@
 # Nodes and reconstruction features
 
+## Two-pass mesh workflow (0.1.2)
+
+| Menu | Display name after Orbit3D - | Class ID |
+|---|---|---|
+| Repair | Component Cleaner [WTiVo] | `Orbit3DComponentCleanerPLY` |
+| Repair | WTiVo External Runner | `Orbit3DWTiVoExternalRunner` |
+| Export | Export Sparse Voxels | `Orbit3DExportSparseVoxels` |
+| Export | Export Mesh | `Orbit3DExportMesh` |
+| Export | Export Raw Shape | `Orbit3DExportRawShape` |
+| Pixal3D | Mesh to PGT64 | `Orbit3DPixalMeshToPGT64` |
+
+The exporters write PLY, OBJ or GLB. Raw Shape decodes the supplied SLat with the direct decode resolution. The 512-weight generator returns 512 for Cascade.from_resolution on either grid. Its decode_resolution output is 512 for SS32 and 1024 for SS64. Connect sparse_structure_resolution to select the grid explicitly. Existing unconnected inputs default to SS32.
+
+Mesh to PGT64 accepts native triangle geometry strictly inside (-0.5, 0.5) on every axis. The CPU FDG1024 conversion groups occupied cells by integer division by 16 and returns unique batch-zero coordinates on the pipeline device. This is inferred support and can inherit first-pass defects. Each run writes a compressed support.npz under the ComfyUI output directory in orbit3d/pseudo_gt64.
+
+
 Orbit keeps image-conditioned Pixal3D as the primary reconstruction model. External geometry is used mainly to decide **which observation to trust**, rather than to replace the generated shape. Most geometry mechanisms are therefore soft weighting signals; S4 bridge repair is the deliberately narrow topology exception.
 
 # Public nodes

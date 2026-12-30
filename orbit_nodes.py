@@ -429,12 +429,38 @@ class Orbit3DSparseGenerator(_trellis.Trellis2SparseGenerator):
 
 
 class Orbit3DShapeGenerator(_trellis.Trellis2ShapeGenerator):
+    """Dispatch by native sparse grid. Keep process() for legacy Python callers."""
+    FUNCTION = "generate"
+    RETURN_TYPES = ("SHAPE_SLAT", "INT", "TRELLIS2PIPELINE", "INT", "INT", "INT")
+    RETURN_NAMES = (
+        "shape_slat", "resolution", "pipeline", "decode_resolution",
+        "sparse_structure_resolution", "num_tokens",
+    )
+    OUTPUT_TOOLTIPS = (
+        "Native Shape SLat.",
+        "Connect to Cascade.from_resolution. Always 512.",
+        "Pipeline for the next stage.",
+        "For direct Decode Latents only. SS32 gives 512, SS64 gives 1024.",
+        "Connect to Cascade.sparse_structure_resolution. Native grid size 32 or 64.",
+        "Active input token count.",
+    )
+
     @classmethod
     def INPUT_TYPES(cls):
         base = _trellis.Trellis2ShapeGenerator.INPUT_TYPES()
         required = dict(base["required"])
+        # Keep the original widget position. This node always uses 512 weights.
+        required["resolution"] = ([512], {"default": 512})
         optional = {
             "pixal3d_mv_views": base.get("optional", {})["pixal3d_mv_views"],
+            "sparse_structure_resolution": (
+                "INT", {"forceInput": True, "tooltip":
+                    "Connect Sparse or PGT64 grid size. Unconnected legacy workflows use SS32."},
+            ),
+            "ss64_max_tokens": (
+                "INT", {"default": 16001, "min": 1, "max": 999999, "tooltip":
+                    "SS64 safety limit before conditioning. No cropping or resampling."},
+            ),
         }
         required.update(
             {
@@ -467,6 +493,42 @@ class Orbit3DShapeGenerator(_trellis.Trellis2ShapeGenerator):
         return {"required": required, "optional": optional}
 
     CATEGORY = "Orbit to 3D/Pixal3D"
+
+    def generate(
+        self, pipeline, coords, resolution, sparse_structure_resolution=32,
+        ss64_max_tokens=16001, **settings,
+    ):
+        import torch
+
+        grid = sparse_structure_resolution
+        if grid not in (32, 64) or resolution != 512:
+            raise ValueError("Shape512 expects resolution=512 and sparse_structure_resolution=32 or 64")
+        if (not isinstance(coords, torch.Tensor) or coords.ndim != 2
+                or coords.shape[1] != 4 or not len(coords)
+                or coords.dtype not in (torch.int32, torch.int64)):
+            raise ValueError("Expected nonempty int32/int64 COORDS [N,4]")
+        if grid == 32:
+            # Native SS64 cannot be inferred from a bounding box contained in SS32.
+            xyz = coords[:, 1:].detach().cpu()
+            if int(xyz.min()) < 0 or int(xyz.max()) >= 32:
+                raise ValueError(
+                    "Shape512 received coordinates outside SS32. Connect the "
+                    "sparse_structure_resolution output from the source of COORDS."
+                )
+            slat, _, pipeline = self.process(
+                pipeline=pipeline, coords=coords, resolution=resolution, **settings
+            )
+        else:
+            # Lazy import avoids a cycle with the shared validation helpers above.
+            from .orbit3d_ext.experimental_resolution_nodes import Orbit3DSS64Shape512Experimental
+            settings.setdefault("shape512_mode", "normal")
+            settings.setdefault("shape512_depth_source", "Marigold")
+            slat, _, pipeline, _ = Orbit3DSS64Shape512Experimental().process(
+                pipeline=pipeline, coords=coords, sparse_structure_resolution=64,
+                max_num_tokens=ss64_max_tokens, geometry_world_scale_mode="world_matched",
+                rope_coordinate_mode="native", **settings,
+            )
+        return slat, 512, pipeline, grid * 16, grid, len(coords)
 
     def process(
         self,

@@ -4,7 +4,7 @@
     "repository": "https://github.com/visualbruno/ComfyUI-Trellis2",
     "base_commit": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
     "checked_main_commit": "2513dabfd939652484cdbcd27743f9a859364a06",
-    "checked_date": "2026-12-26"
+    "checked_date": "2026-12-30"
   },
   "policy": {
     "auto_merge": false,
@@ -14,12 +14,12 @@
     {
       "path": ".github/workflows/release-check.yml",
       "mode": "metadata",
-      "local_sha256": "9879cd23d20edb0a834283e296c012c0f2b4ac6608b8c9663888940261fef30a"
+      "local_sha256": "3912cfc0189aa52109dad4d60cd58f812648f2564b5cd880bc645b352728e910"
     },
     {
       "path": ".github/workflows/upstream-contract.yml",
       "mode": "metadata",
-      "local_sha256": "ffa818a675b23342d48f029fa7055cd783f26f7ab78c1c0ef59d87c5196e7c9c"
+      "local_sha256": "78d938fc93b84454a4c9e25aa82d898bd3ee529394f53b93c571286c40fcc118"
     },
     {
       "path": ".gitignore",
@@ -29,7 +29,7 @@
     {
       "path": "CHANGELOG.md",
       "mode": "metadata",
-      "local_sha256": "6cb788ae8fa4179a29dc22f04a414787356eaf8d0a7823a0552a72e991bf0a3e"
+      "local_sha256": "720a0eaa877bdfcfbeee00d79605f42f3b820fd9e1bfb4849974e342a10b758c"
     },
     {
       "path": "LICENSE",
@@ -44,17 +44,17 @@
     {
       "path": "README.md",
       "mode": "metadata",
-      "local_sha256": "53436f0e1335c9d311f2406d7753d301159c5637facdfee9aa600cae2723b056"
+      "local_sha256": "e4eda4d4ae01f4738353e2f97a6800f8339ed1ebc9510d84cc88e37afb4b1e0c"
     },
     {
       "path": "README_RU.md",
       "mode": "metadata",
-      "local_sha256": "4d8186ca468104c11b4c4ccfdcc56b02bfa508d79f59d2b341f8caa82654ebc2"
+      "local_sha256": "f3a79637f633838796809c75b1a842e835caf802865ff35c00d7500f6a1953e6"
     },
     {
       "path": "RELEASE_CHECKLIST.md",
       "mode": "metadata",
-      "local_sha256": "7134be3175aa8ec5e547f651075fea5f017efc136a0adaaceb20ac652d4a1a49"
+      "local_sha256": "4c9b97d1a29fdffc16be1a701d921d98c89e96a1f505c3908da35d00d7112727"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -64,17 +64,17 @@
     {
       "path": "UPSTREAM.md",
       "mode": "metadata",
-      "local_sha256": "dd659b2c594a295c17f5bcf3d703ee575bf26f6f1430b81340037acb0d1e4b5a"
+      "local_sha256": "9cd8a326e280a9a7d89fb13f29cac17272c15f884c27c805f579b506ac501197"
     },
     {
       "path": "__init__.py",
       "mode": "metadata",
-      "local_sha256": "13c1f6cb439757914fc6f7c97bb94fa95296e5b29869be03b66699d5c4e48fc9"
+      "local_sha256": "958fd3c9f38306ce7cc4985388343fb171c31323ca73e34dedb7ddb3a7bef82b"
     },
     {
       "path": "docs/CACHE.md",
       "mode": "metadata",
-      "local_sha256": "1412104bcff6363dd8984ac9f3d4fe8daa3588efee01f4a138c30293d954f038"
+      "local_sha256": "1e7d0b7223874faa86b3996c80be56c5c21c591a8bdd1685b36507c20b2410cc"
     },
     {
       "path": "docs/EXPERIMENT_SS64_SHAPE512.md",
@@ -84,17 +84,17 @@
     {
       "path": "docs/FEATURES.md",
       "mode": "metadata",
-      "local_sha256": "b22ce8608b1928d46e8c48b4d5c6f2487d2d49999b79c558c3fbe90c11bb1566"
+      "local_sha256": "2c0ae14170f98ca59491beea33743330ba7ca58cad4aec85f993c7aeaeb8e521"
     },
     {
       "path": "docs/INSTALLATION.md",
       "mode": "metadata",
-      "local_sha256": "4cfe36c990bfb2794d84b6b99388c554cc416e0632b639e38c2fc49a22127060"
+      "local_sha256": "e4d02b855160cd47117b26f52bf2a88db637c09063dc221a68182791700d7621"
     },
     {
       "path": "docs/REGRESSION.md",
       "mode": "metadata",
-      "local_sha256": "b11b33727ea5f48d9ff6a12ebf38f2f50c5f704100f123904d008b2718a252e5"
+      "local_sha256": "12594fdda28b00863270d83221619f88d3784dbc8ed3aeac78bd07553fb8a49d"
     },
     {
       "path": "docs/SPARSE_LORA_RU.md",
@@ -102,19 +102,9 @@
       "local_sha256": "37ddc0102e84d735fe6e879b02e1c76eb834dc329c4b04dbc5202d8a7aadeb2d"
     },
     {
-      "path": "docs/SS32_MV_CARVE_README_RU.md",
-      "mode": "metadata",
-      "local_sha256": "27fd3c9b4b7fcca9dc4445baff3d6b6865c9359bcf11301efc978c38ebc82996"
-    },
-    {
       "path": "docs/SS64_COMPLETION.md",
       "mode": "metadata",
       "local_sha256": "9296daf6102693757c608cccbc5348671fc00a8ec1373b6c60ec9291f136e95f"
-    },
-    {
-      "path": "docs/SS_LATENT_REFINEMENT_EXPERIMENT.md",
-      "mode": "metadata",
-      "local_sha256": "77afe94c588c4da7496cf33cef569214fa04636f77bb17ad4be87acaab060d1a"
     },
     {
       "path": "docs/WTIVO.md",
@@ -122,24 +112,9 @@
       "local_sha256": "a7d367bc40aa9422a1dbc1c78b2a5d499fe4b61c00c32048247e2574be469391"
     },
     {
-      "path": "example_workflows/OrbitTo3D_HighPrecision_MultiView.json",
+      "path": "example_workflows/OrbitTo3D_0.1.2.json",
       "mode": "metadata",
-      "local_sha256": "f824f1db6b235701d7e149478cb2f9d451988470b3dc930ef550042aca72cde9"
-    },
-    {
-      "path": "example_workflows/SS32_MV_Carve_Audit_First.json",
-      "mode": "metadata",
-      "local_sha256": "b90d569071b28332439eb50cfe535f5043cba6664f548957523e5f8ed6b25071"
-    },
-    {
-      "path": "example_workflows/SS32_MV_Carve_To_Shape512.json",
-      "mode": "metadata",
-      "local_sha256": "10449a4380b5bff8cd0e7b26da237168b403181d9e058b9d1e6b3a19a2d7d13f"
-    },
-    {
-      "path": "example_workflows/SS32_SS64_Latent_Refinement_Comparison.json",
-      "mode": "metadata",
-      "local_sha256": "a53dd6a170bf23fdb1e48b37a3b556f2f1665dbd437ad4311aca005d08bf3ca8"
+      "local_sha256": "981311eda5cd934a2694b780495c9ce4049d86124c23f5dc9106a6d2d42a8717"
     },
     {
       "path": "nodes.py",
@@ -252,6 +227,11 @@
       "local_sha256": "1dcc8b9d75c1ceca8481e728235690baad3e06bcf6f39449365134301c3d8c4b"
     },
     {
+      "path": "orbit3d_ext/export_nodes.py",
+      "mode": "orbit_original",
+      "local_sha256": "f146b3c00e75a784387cef219b68bb6eb8f935878ad373259b1ee5897eb3805a"
+    },
+    {
       "path": "orbit3d_ext/generic_cache_nodes.py",
       "mode": "orbit_original",
       "local_sha256": "0921d569b23cb91c428457526ce8b206c22e9241e49902686a6f0792371d9545"
@@ -280,6 +260,11 @@
       "path": "orbit3d_ext/mesh_checkpoint_nodes.py",
       "mode": "orbit_original",
       "local_sha256": "5a3d5b00ce88055b4c1ef0ecf8799c0027e7bbd1b38a8fe2ac79b379cd55842d"
+    },
+    {
+      "path": "orbit3d_ext/mesh_to_pgt64.py",
+      "mode": "orbit_original",
+      "local_sha256": "f53fcb35ab2f90b3e65a1fe3ba30183555b3dab73b543f44b6caf9206f5ab9a1"
     },
     {
       "path": "orbit3d_ext/meshlib_repair_nodes.py",
@@ -454,17 +439,17 @@
     {
       "path": "orbit3d_ext/wtivo_integration_nodes.py",
       "mode": "orbit_original",
-      "local_sha256": "d33e9922a2a6079cc4106de208c03527a5f82e31b8e0fbce24eb8aa80f781bbe"
+      "local_sha256": "966ca36f46d66f9fe5d9a26fde664b280d2d541061829450bb7f0d9df76bd9aa"
     },
     {
       "path": "orbit_nodes.py",
       "mode": "orbit_original",
-      "local_sha256": "84a232160cb970f7c95b7a4f41cf34af879160545cb3738a439b141ba0232179"
+      "local_sha256": "1fd94b1462743ea83d7a3a0fea3cf824d64544c3301ed40150e4d51446e937e7"
     },
     {
       "path": "pyproject.toml",
       "mode": "metadata",
-      "local_sha256": "a6c3cb2b5c115e7521c552c87d22750cd99d2c6238b9ee814294779f89008e9e"
+      "local_sha256": "6901f72dabacec95acebdd58aa6696c4f096aa9506e16435b9c9234abbe6e73d"
     },
     {
       "path": "requirements.txt",
@@ -487,6 +472,11 @@
       "local_sha256": "2fdaaafad6c622340229e026a8f1d98a32623be05407cbd4239513787a890e5b"
     },
     {
+      "path": "tests/test_two_pass.py",
+      "mode": "orbit_original",
+      "local_sha256": "467696b6e80fe0a2a23982c0f0adacfc476fe44f89c0edf0ae7aea85b6ea7407"
+    },
+    {
       "path": "tests/test_upstream_compat.py",
       "mode": "orbit_original",
       "local_sha256": "482cc4a8eaed92b1774b2c7eb002be4bd48f4450209a1eb354ddba041a7acd5f"
@@ -494,12 +484,12 @@
     {
       "path": "tools/check_release.py",
       "mode": "metadata",
-      "local_sha256": "575aadbd8bfbdb0524052fa2d95ead62a2f6190f588c7bbf1c60e5da585380fd"
+      "local_sha256": "8b561c33782627346e990fbb6e27d6458bd5197794ccb91d17ea31198dd60e9d"
     },
     {
       "path": "tools/check_upstream.py",
       "mode": "metadata",
-      "local_sha256": "77bfbd6d2710d33e1765b031068e246bc71b862e790e1b658a2fd9fd5592f29d"
+      "local_sha256": "cfda2872e8180930e5eed1842ce59a0b7d4aca8f7d269cd6dcd7b762bf526126"
     },
     {
       "path": "tools/summarize_ram_profile.py",

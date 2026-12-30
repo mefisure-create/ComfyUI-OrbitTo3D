@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-30
+
+- Integrated sparse, raw Shape and mesh exports and Mesh to PGT64. Grouped the two WTiVo processing nodes under Repair. The PGT64 archive follows the ComfyUI output directory.
+- Added universal SS32/SS64 Shape512 and a two-pass example. Retired the 0.1.1 workflow and three historical experimental graphs. Their node IDs remain registered.
+- Included the resolution branch camera, T5, Hybrid Refiner, conditioning and Trellis2 compatibility changes. Upstream CI distinguishes remote changes from local failures.
+
 ## 0.1.1 — 2026-11-08
 
 ### Added

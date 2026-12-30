@@ -5,7 +5,7 @@
 - Repository: `https://github.com/visualbruno/ComfyUI-Trellis2`
 - Orbit reference baseline: `b0e84c0f29857a444e8bcb5b9be2ea218e96efd0`
 - Base date: 2026-09-25
-- Source review on 2026-12-26 through `2513dabfd939652484cdbcd27743f9a859364a06` on resolution_test.
+- Source review on 2026-12-30 through `2513dabfd939652484cdbcd27743f9a859364a06` on main.
 - GPU acceptance is pending. Keep the reference baseline until the clean-room regression passes.
 
 ### December review
@@ -57,16 +57,14 @@ A new upstream feature in a completely unretained subsystem is intentionally not
 
 `.github/workflows/upstream-contract.yml` runs the upstream contract checker weekly and can also be started manually.
 
-The workflow clones the current `visualbruno/ComfyUI-Trellis2` `main` branch and runs:
+Pushes to main, manual dispatches and the weekly schedule compare Trellis2 main with `checked_main_commit`. Remote changes produce a warning, summary and JSON artifact. Local contract drift, failed Git operations and broken ancestry fail the job. The workflow never writes to either repository.
+
+For a strict comparison starting at the GPU regression baseline use the following command. Exit 2 requests source review. Local drift returns 1. Keep the full comparison report for rebaselining.
 
 ```bash
-python tools/check_upstream.py \
-  --upstream-repo .upstream/ComfyUI-Trellis2 \
-  --target origin/main \
-  --fail-on-change
+python tools/check_upstream.py --upstream-repo .upstream/ComfyUI-Trellis2 --target origin/main --fail-on-change --json-report upstream-review.json
 ```
 
-The workflow compares against checked_main_commit and flags new changes or local drift. A warning remains while the GPU baseline lags behind the source review. The manual command above compares against base_commit and continues to return 2 until acceptance. Use that full comparison for rebaselining. Scheduled runs use the default branch. Select resolution_test for a manual dispatch during development. **The workflow never edits Orbit, merges commits, or advances the baseline.**
 
 For a local review, use:
 

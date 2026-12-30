@@ -1,4 +1,4 @@
-# Disk-backed preprocessing and cache lifecycle (0.1.1)
+# Disk-backed preprocessing and cache lifecycle (0.1.2)
 
 The production pipeline processes many selected turntable views without holding all Marigold, MoGe and image intermediates in Python RAM simultaneously. **Caching changes data ownership/lifetime, not the reconstruction equations.** It does not by itself guarantee a particular peak RAM footprint; GPU model loading, ComfyUI's execution cache and selected input resolution still matter.
 
@@ -19,7 +19,7 @@ Relevant implementation files: `orbit3d_ext/production_cache_nodes.py`, `unified
 - **Persistent mode:** the Unified cache finalization path takes a separate snapshot in `persistent_path/<session-id>` with rebased absolute paths. Cleanup of the temporary session does not remove that persistent snapshot. Allow enough free disk space for **both** trees during the copy.
 - **Reopen:** `Orbit3DUnifiedCacheManifestLoad` and the cache-open nodes can reuse previously saved compatible manifests. Use the directory/manifest path the node actually expects; a cache directory is not interchangeable with a manifest file path.
 
-The supplied 0.1.1 workflow selects **persistent** storage, with a `persistent_path` pointing to the original developer's host. Replace `/home/ai/orbit3d-cache` with a real writable location or choose temporary storage. Disk usage grows with view count and image resolution, and may amount to many gigabytes.
+The supplied 0.1.2 workflow selects **persistent** storage, with a `persistent_path` pointing to the original developer's host. Replace `/home/ai/orbit3d-cache` with a real writable location or choose temporary storage. Disk usage grows with view count and image resolution, and may amount to many gigabytes.
 
 ## Operational cautions
 

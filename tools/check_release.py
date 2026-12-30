@@ -117,7 +117,7 @@ if not cache_expected <= all_public:
 
 # The shipped example must use nodes registered by this distribution; nodes
 # from third-party packages are not treated as Orbit's responsibility.
-workflow_path = ROOT / "example_workflows" / "OrbitTo3D_HighPrecision_MultiView.json"
+workflow_path = ROOT / "example_workflows" / "OrbitTo3D_0.1.2.json"
 workflow = json.loads(workflow_path.read_text(encoding="utf-8"))
 workflow_node_types = set()
 def collect_workflow_nodes(items):
@@ -131,12 +131,13 @@ missing_orbit_nodes = sorted(
 )
 if missing_orbit_nodes:
     errors.append(f"Bundled example refers to unregistered Orbit nodes: {missing_orbit_nodes}")
-for required_type in ("Orbit3DUnifiedViewSpill", "Orbit3DWTiVoExternalRunner", "Orbit3DCleanupCacheSession"):
+for required_type in ("Orbit3DExportSparseVoxels", "Orbit3DExportRawShape", "Orbit3DExportMesh",
+                      "Orbit3DPixalMeshToPGT64", "Orbit3DComponentCleanerPLY", "Orbit3DUnifiedViewSpill", "Orbit3DWTiVoExternalRunner", "Orbit3DCleanupCacheSession"):
     if required_type not in workflow_node_types:
-        errors.append(f"Bundled example missing 0.1.1 stage: {required_type}")
+        errors.append(f"Bundled example missing 0.1.2 stage: {required_type}")
 for debug_type in ("Pixal3DDebugExportMesh", "Pixal3DDebugExportSparse", "Pixal3DDebugExportShape"):
     if debug_type in workflow_node_types:
-        warnings.append(f"Example depends on a non-shipped debug node: {debug_type}")
+        errors.append(f"Example depends on a non-shipped debug node: {debug_type}")
 
 for example in workflow_path.parent.glob("*.json"):
     if example == workflow_path:
@@ -280,8 +281,8 @@ if stale_manifest:
     errors.append(f"manifest references non-shipped files: {stale_manifest}")
 
 # Ensure the intended version bump is part of the release payload.
-if 'version = "0.1.1"' not in pyproject:
-    errors.append("Expected release version 0.1.1 in pyproject.toml")
+if 'version = "0.1.2"' not in pyproject:
+    errors.append("Expected release version 0.1.2 in pyproject.toml")
 
 # Registry metadata may remain placeholder for an RC, but must be resolved before publication.
 if 'PublisherId = "local-orbit-to-3d"' in pyproject:

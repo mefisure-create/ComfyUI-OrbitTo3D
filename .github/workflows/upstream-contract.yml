@@ -1,6 +1,8 @@
 name: Upstream contract check
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "17 5 * * 1"
@@ -16,8 +18,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Validate local package
+        run: python tools/check_release.py
       - name: Clone visualbruno upstream
-        run: git clone --filter=blob:none https://github.com/visualbruno/ComfyUI-Trellis2.git .upstream/ComfyUI-Trellis2
+        run: git clone --single-branch --branch main --filter=blob:none https://github.com/visualbruno/ComfyUI-Trellis2.git .upstream/ComfyUI-Trellis2
       - name: Read last reviewed commit
         id: review
         run: |
@@ -27,22 +31,28 @@ jobs:
           reviewed = meta["checked_main_commit"]
           assert re.fullmatch("[a-f0-9]{40}", reviewed)
           if reviewed != meta["base_commit"]:
-              print("::warning::Reviewed changes still await 24-view GPU regression. See UPSTREAM.md")
+              print("Reviewed changes still await 24-view GPU regression. See UPSTREAM.md")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print(f"sha={reviewed}", file=out)
           PY
       - name: Check tracked upstream files and symbols
-        run: >-
-          python tools/check_upstream.py
-          --upstream-repo .upstream/ComfyUI-Trellis2
-          --base ${{ steps.review.outputs.sha }}
-          --target origin/main
-          --json-report upstream-review.json
-          --fail-on-change
+        run: |
+          python tools/check_upstream.py --upstream-repo .upstream/ComfyUI-Trellis2 --base ${{ steps.review.outputs.sha }} --target origin/main --json-report upstream-review.json
+          python - <<'PY'
+          import json, os
+          report = json.load(open("upstream-review.json"))
+          count = len(report["findings"])
+          if count:
+              print(f"::warning::Trellis2 changed ({count} findings). Inspect upstream-review.json before porting.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print(f"Reviewed {report['base']} → {report['target_commit']} · {count} findings", file=out)
+              for item in report["findings"]:
+                  print(f"- {item['status']} `{item['path']}` {item.get('symbol', '')}", file=out)
+          PY
       - name: Upload upstream review report
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: upstream-review
           path: upstream-review.json
-          if-no-files-found: ignore
+          if-no-files-found: error

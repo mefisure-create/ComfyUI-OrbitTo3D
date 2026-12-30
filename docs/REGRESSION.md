@@ -23,7 +23,7 @@ ComfyUI cache mode      --cache-none
 
 The final clean-room run used stock ComfyUI MoGe core code plus `Orbit3DMoGeInference`; no manual `comfy_extras/nodes_moge.py` patch was present. The generated mesh was visually accepted and the full prompt completed without `ERROR`, `Traceback` or `ModuleNotFoundError`.
 
-## 0.1.1 new-path validation status
+## 0.1.2 new-path validation status
 
 The current source release has a 120-view / 3° reference workflow, but the
 previous 24-view clean-room result **does not cover** its Akatz Unified Cache,
@@ -41,8 +41,7 @@ checks only. Before calling this a complete release regression:
   audit the worker cgroup memory limit and WTiVo output edge audit.
 - Confirm pre/post component filtering does not remove intended connected
   geometry, and document geometry-only attribute loss.
-- Resolve all `Pixal3DDebugExport*` nodes explicitly or publish a portable
-  equivalent workflow with verified export/cleanup dependency ordering.
+- Check six exports, FDG1024 parent coordinates, Shape512 resolution routing and final cleanup order.
 
 ## Release regression procedure
 
@@ -51,8 +50,8 @@ checks only. Before calling this a complete release regression:
 3. Install a working `ComfyUI-Trellis2` runtime and matching platform-specific native extensions.
 4. Install Orbit from the candidate source tree.
 5. Confirm `python tools/check_release.py` passes.
-6. Load `example_workflows/OrbitTo3D_HighPrecision_MultiView.json` and confirm there are no missing nodes/models.
-7. Start ComfyUI with `--cache-none` and run the previously accepted 24-view baseline, then the new 0.1.1 120-view workflow with its external cache/WTiVo prerequisites installed.
+6. Load `example_workflows/OrbitTo3D_0.1.2.json` and confirm there are no missing nodes/models.
+7. Start ComfyUI with `--cache-none` and run the previously accepted 24-view baseline, then the new 0.1.2 120-view workflow with its external cache/WTiVo prerequisites installed.
 8. Confirm the mesh is consistent with the accepted visual baseline.
 9. Search the complete run log for `ERROR`, `Traceback` and `ModuleNotFoundError`.
 10. If Trellis2 upstream-derived code changed, complete the procedure in [../UPSTREAM.md](../UPSTREAM.md) before advancing the pinned baseline.

@@ -30,7 +30,7 @@ Optional features:
 
 ### Required custom nodes for the bundled example workflow
 
-These are **workflow dependencies**, not Python dependencies of the Orbit package itself. Install them through ComfyUI Manager or from their repositories before loading `example_workflows/OrbitTo3D_HighPrecision_MultiView.json`. Custom nodes used only inside a subgraph are listed too; otherwise ComfyUI will still report missing nodes when the example is opened.
+These are **workflow dependencies**, not Python dependencies of the Orbit package itself. Install them through ComfyUI Manager or from their repositories before loading `example_workflows/OrbitTo3D_0.1.2.json`. Custom nodes used only inside a subgraph are listed too; otherwise ComfyUI will still report missing nodes when the example is opened.
 
 | Custom-node package | Nodes used by the example | Purpose | Version recorded in the example |
 |---|---|---|---|
@@ -41,7 +41,7 @@ These are **workflow dependencies**, not Python dependencies of the Orbit packag
 | [`Kosinkadink/ComfyUI-VideoHelperSuite`](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite) | `VHS_LoadVideo` | loads the turntable video as an ordered frame batch | `1.7.9` |
 | [`TJ16th/comfyUI_TJ_NormalLighting`](https://github.com/TJ16th/comfyUI_TJ_NormalLighting) | `EulerLightingNode` (inside the Clay Render subgraph) | normal-map virtual lighting for the clay render | commit `f02c6094d92f974a2dbcaacc4019a71906d2b917` |
 
-The supplied workflow also contains **`Pixal3DDebugExportMesh`, `Pixal3DDebugExportShape`, and `Pixal3DDebugExportSparse`** nodes with no publisher metadata. They are **not registered by OrbitTo3D or guaranteed by the installed Trellis2 baseline**. These are local debug/export dependencies. You must install the exact implementation already present on the source machine, or intentionally replace/remove these branches and rewire the export/cleanup dependency before calling the workflow portable. In particular, cache cleanup is gated by a debug-export output path; removing the debug export without replacing that ordering dependency is unsafe.
+Orbit now supplies all three exporters and Mesh to PGT64. Keep the first mesh export connected to PGT64.after_export and the final mesh export connected to cleanup.after_export. The graph uses two external WTiVo passes and requires the native o_voxel conversion API.
 
 The example also uses **ComfyUI core** nodes, including `ComfyMathExpression`, `ImageBlend` and `GetImageSize` (in subgraphs), `LoadMoGeModel`, `VAELoader`, background-removal and standard image/mask compositing nodes. These do not require separate custom-node packages. The bundled workflow uses `Orbit3DMoGeInference` instead of the core `MoGeInference`: it inherits the native ComfyUI execution implementation unchanged and only extends the `resolution_level` validation range to 30.
 
@@ -49,7 +49,7 @@ If you build a different Orbit graph and provide already prepared images, masks,
 
 # Tested reference configuration
 
-The previous version was validated with the following reference setup. This is a **historical tested configuration**, not a minimum hardware requirement or a claim that the complete 0.1.1 workflow has been revalidated.
+The previous version was validated with the following reference setup. This is a **historical tested configuration**, not a minimum hardware requirement or a claim that the complete 0.1.2 workflow has been revalidated.
 
 | Component | Tested configuration |
 |---|---|
@@ -63,7 +63,7 @@ The previous version was validated with the following reference setup. This is a
 | GPU | NVIDIA GeForce RTX 4090, 24 GB VRAM |
 | System RAM | 64 GB |
 
-This is the **0.1.0 clean-room regression baseline**, not the new 0.1.1 example configuration: 24 selected turntable frames are spaced at 15-degree yaw intervals, each selected view is upscaled 2× before geometry preparation, and the final ShapeHR / mesh generation stage runs at resolution 1536.
+This is the **0.1.0 clean-room regression baseline**, not the new 0.1.2 example configuration: 24 selected turntable frames are spaced at 15-degree yaw intervals, each selected view is upscaled 2× before geometry preparation, and the final ShapeHR / mesh generation stage runs at resolution 1536.
 
 For repeated or automated execution, `--cache-none` remains recommended to prevent ComfyUI's execution cache from retaining large preprocessing outputs in system RAM between runs.
 
@@ -134,7 +134,7 @@ For an automated combiner/orchestrator, it is reasonable to restart or select th
 
 # Example workflow
 
-The 0.1.1 release ships `example_workflows/OrbitTo3D_HighPrecision_MultiView.json` copied from the supplied working graph. It is configured for **120 yaw views at 3°** (Angle Grid `yaw_step=3`, `pitch_step=360`) and contains an **Akatz preprocessing loop, persistent Unified Cache and WTiVo postprocess route**. It uses original-host absolute paths (notably `/home/ai/orbit3d-cache`, `/home/ai/wtivo-lab/...` and `~/vggt-omega`); edit them for a new host. Earlier versions were arranged into six compact numbered sections: model loading/patching, task configuration, frame selection/preparation, geometry/normal/depth/render preparation, 3D mesh generation, and output. The expected model/checkpoint locations are listed later in this document. The complete list of third-party custom-node packages required by this example is documented under **Requirements → Required custom nodes for the bundled example workflow** above.
+The 0.1.2 release ships `example_workflows/OrbitTo3D_0.1.2.json` adapted from the two-pass working graph. It is configured for **120 yaw views at 3°** (Angle Grid `yaw_step=3`, `pitch_step=360`) and contains an **Akatz preprocessing loop, persistent Unified Cache and WTiVo postprocess route**. It uses original-host absolute paths (notably `/home/ai/orbit3d-cache`, `/home/ai/wtivo-lab/...` and `~/vggt-omega`); edit them for a new host. Earlier versions were arranged into six compact numbered sections: model loading/patching, task configuration, frame selection/preparation, geometry/normal/depth/render preparation, 3D mesh generation, and output. The expected model/checkpoint locations are listed later in this document. The complete list of third-party custom-node packages required by this example is documented under **Requirements → Required custom nodes for the bundled example workflow** above.
 
 `Orbit3DAngleGrid.azimuths` is connected to both `Orbit3DVGGTViewSelector.target_angles` and `Orbit3DMultiViewConfig.azimuths`, so the requested yaw list has a single source of truth. `Orbit3DAngleGrid.elevations` is connected to `Orbit3DMultiViewConfig.elevations`. The current example remains yaw-only: keep `pitch_step=360`. For cache lifetime details see [CACHE.md](CACHE.md); for WTiVo and local systemd launcher setup see [WTIVO.md](WTIVO.md).
 
@@ -164,10 +164,10 @@ VGGT-Omega was loaded from:
 
 Portable defaults use `~/vggt-omega`; adjust the node/path if your checkout lives elsewhere.
 
-# Version 0.1.1 additional requirements
+# Version 0.1.2 additional requirements
 
 - Install [Akatz Execution Inversion](https://github.com/akatz-ai/ComfyUI-Execution-Inversion), matching its recursive while-loop behavior; it is essential to the per-view cache branch.
 - Ensure sufficient fast local SSD space for the Unified cache and, if persistent mode is enabled, a second copy during snapshot finalization. Set `persistent_path` to a writable directory on the target host.
 - WTiVo is an **optional external runtime for the node package, but required by the bundled full workflow**. The solver, `orbit_raw_component_tool`, and the narrowly authorized systemd launcher are *not shipped by Orbit*. See [WTIVO.md](WTIVO.md).
 - The experimental CGAL PMP helper is distributed as C++ source. See [WTIVO.md](WTIVO.md#additional-experimental-cgal-pmp-helper) for local build instructions; it is not the WTiVo cleaner.
-- Avoid running the example unchanged on a new host: debug-export node implementations and local WTiVo paths must first be resolved.
+- Avoid running the example unchanged on a new host: local input, cache and WTiVo paths must first be resolved.

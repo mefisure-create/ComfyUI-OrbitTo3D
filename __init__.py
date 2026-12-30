@@ -87,7 +87,14 @@ TurntableCyclicRealBasicVSR.CATEGORY = "Orbit to 3D/Views"
 from .orbit3d_ext.experimental_ss32_mv_carve_nodes import Orbit3DSS32MVConfirmedCarveExperimental
 from .orbit3d_ext.experimental_ss_latent_refinement_nodes import Orbit3DSS32SS64LatentRefinementExperimental
 
+from .orbit3d_ext.export_nodes import Orbit3DExportSparseVoxels, Orbit3DExportRawShape, Orbit3DExportMesh
+from .orbit3d_ext.mesh_to_pgt64 import Orbit3DPixalMeshToPGT64
+
 NODE_CLASS_MAPPINGS = {
+    "Orbit3DExportSparseVoxels": Orbit3DExportSparseVoxels,
+    "Orbit3DExportRawShape": Orbit3DExportRawShape,
+    "Orbit3DExportMesh": Orbit3DExportMesh,
+    "Orbit3DPixalMeshToPGT64": Orbit3DPixalMeshToPGT64,
     "Orbit3DSS32MVConfirmedCarveExperimental": Orbit3DSS32MVConfirmedCarveExperimental,
     "Orbit3DSS32SS64LatentRefinementExperimental": Orbit3DSS32SS64LatentRefinementExperimental,
     # Production cache
@@ -141,6 +148,10 @@ NODE_CLASS_MAPPINGS = {
 
 # Node IDs -> user-visible names. Keys must match NODE_CLASS_MAPPINGS.
 NODE_DISPLAY_NAME_MAPPINGS = {
+    "Orbit3DExportSparseVoxels": "Orbit3D - Export Sparse Voxels",
+    "Orbit3DExportRawShape": "Orbit3D - Export Raw Shape",
+    "Orbit3DExportMesh": "Orbit3D - Export Mesh",
+    "Orbit3DPixalMeshToPGT64": "Orbit3D - Mesh to PGT64",
     "Orbit3DSS32MVConfirmedCarveExperimental": "Orbit3D - SS32 MV Free-Space Carve [Legacy]",
     "Orbit3DSS32SS64LatentRefinementExperimental": "Orbit3D - SS32 to SS64 Latent Refinement [Legacy]",
     # Production cache
