@@ -97,3 +97,31 @@ def test_effective_distance(tmp_path, monkeypatch, distance):
         view_cache=view, moge_cache=moge, marigold_cache=marigold, cleanup_before_pixal3d=False)
     assert radius == float(packet["camera_distance"][0, 0])
     assert radius == pytest.approx(distance or 2.48803387)
+
+
+@pytest.mark.parametrize("mode,allow,candidate,accepted,expected", [
+    ("silhouette_hull", False, 3.270231545312638, False, 0.),
+    ("silhouette_hull", True, 3.270231545312638, False, 3.270231545312638),
+    ("silhouette_hull", False, 3., True, 3.),
+    ("silhouette_hull", True, None, False, 0.),
+    ("silhouette_hull", True, float("nan"), False, 0.),
+    ("silhouette_hull", True, float("inf"), False, 0.),
+    ("silhouette_hull", True, -1., False, 0.),
+    ("audit_only", True, 3., False, 0.),
+    ("bbox_auto", True, 3., False, 0.),
+])
+def test_distance_override(monkeypatch, mode, allow, candidate, accepted, expected):
+    from orbit3d_ext import axis_canvas_nodes as axis
+    warnings = [] if accepted else ["foreground touches source image boundary; extent may be clipped"]
+    monkeypatch.setattr(axis, "estimate_distance", lambda *args, **kwargs: dict(
+        candidate_distance=candidate, accepted=accepted, warnings=warnings))
+    rgba = torch.zeros(4, 32, 32, 4)
+    rgba[:, :28, 8:24, 3] = 1
+    options = {"allow_distance_with_warnings": True} if allow else {}
+    result = Orbit3DAxisBBoxCanvas().run(rgba, "0,90,180,270", 30, distance_mode=mode, **options)
+    report = json.loads(result[8])
+    assert result[7] == report["output_distance"] == expected
+    assert report["override_applied"] == (expected > 0 and not accepted)
+    assert report["accepted"] == accepted
+    if mode != "bbox_auto":
+        assert report["warnings"] == warnings

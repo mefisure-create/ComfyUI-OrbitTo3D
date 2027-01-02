@@ -107,6 +107,11 @@ class Orbit3DAxisBBoxCanvas:
             "hull_resolution": (["64", "128", "256"], {"default": "128"}),
         }, "optional": {
             "camera_calibration": ("STRING", {"forceInput": True}),
+            "allow_distance_with_warnings": ("BOOLEAN", {
+                "default": False,
+                "tooltip": "Silhouette hull only. Use the strict distance even if checks warn. "
+                           "Missing or invalid estimates still return 0 (automatic framing).",
+            }),
         }}
 
     RETURN_TYPES = ("INT", "INT", "INT", "FLOAT", "FLOAT", "STRING", "FLOAT", "FLOAT", "STRING")
@@ -118,7 +123,7 @@ class Orbit3DAxisBBoxCanvas:
     def run(self, images, azimuths, fov_deg, mode="bbox_opposite_pairs", alpha_threshold=0.5,
             opposite_tolerance_deg=1.0, canvas_alignment="32", correct_canvas_fov=True,
             distance_mode="bbox_auto", canonical_extent=0.98, mesh_scale=1.0,
-            hull_resolution="128", camera_calibration=None):
+            hull_resolution="128", camera_calibration=None, allow_distance_with_warnings=False):
         if not isinstance(images, torch.Tensor) or images.ndim != 4:
             raise TypeError("Expected IMAGE tensor [V,H,W,C] from Orbit3DVSRBatchCache.mmap_batch")
         if images.device.type != "cpu" or images.dtype != torch.float32:
@@ -248,8 +253,11 @@ class Orbit3DAxisBBoxCanvas:
                     resolution=int(hull_resolution), clipped_views=clipped_views,
                 )
                 distance_report["mode"] = distance_mode
-                if distance_mode == "silhouette_hull" and distance_report["accepted"]:
-                    distance = float(distance_report["candidate_distance"])
+                candidate = distance_report.get("candidate_distance")
+                if (distance_mode == "silhouette_hull" and candidate is not None
+                        and math.isfinite(candidate) and candidate > 0
+                        and (distance_report["accepted"] or allow_distance_with_warnings)):
+                    distance = float(candidate)
             del compact
             if max_bbox_extent_px > 0:
                 distance_report["bbox_reference_same_alpha_threshold"] = float(
@@ -269,6 +277,7 @@ class Orbit3DAxisBBoxCanvas:
                     distance_report["vggt_diagnostic"]["warnings"] = vg.get("warnings", [])
                 except (ValueError, TypeError, AttributeError):
                     distance_report["vggt_diagnostic"] = {"warning": "unreadable VGGT report"}
+        distance_report["override_applied"] = distance > 0 and not distance_report["accepted"]
         distance_report["output_distance"] = distance
         report["distance_calibration"] = distance_report
         print("[Orbit3D Axis BBox Canvas] " + json.dumps(report, ensure_ascii=False), flush=True)
