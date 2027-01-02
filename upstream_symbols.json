@@ -74,7 +74,7 @@
     {
       "path": "docs/CACHE.md",
       "mode": "metadata",
-      "local_sha256": "1e7d0b7223874faa86b3996c80be56c5c21c591a8bdd1685b36507c20b2410cc"
+      "local_sha256": "82599f7b9d3d716818cb6cdeca1d06e63f70e22c42159670bcf6bcec76313803"
     },
     {
       "path": "docs/EXPERIMENT_SS64_SHAPE512.md",
@@ -314,7 +314,7 @@
     {
       "path": "orbit3d_ext/production_cache_nodes.py",
       "mode": "orbit_original",
-      "local_sha256": "dc2f534d69b47816f9690de3df1ec6d373ac69abc27ba77bf18b1ad8c17ff26e"
+      "local_sha256": "5a4fd4035952a4b0dcd74825eebf59f6d49acc89b928eccff5b2d26c9d7858f4"
     },
     {
       "path": "orbit3d_ext/ram_profiler.py",
@@ -444,7 +444,7 @@
     {
       "path": "orbit_nodes.py",
       "mode": "orbit_original",
-      "local_sha256": "1fd94b1462743ea83d7a3a0fea3cf824d64544c3301ed40150e4d51446e937e7"
+      "local_sha256": "8eb8b241b68c8a5c1297bbf7d713ebb42ebe8415add6c876c4967e1245136147"
     },
     {
       "path": "pyproject.toml",
@@ -455,6 +455,11 @@
       "path": "requirements.txt",
       "mode": "metadata",
       "local_sha256": "a18df2cec64f90cba6028c5d6b24e090793c6e778e8db19092413951743491ab"
+    },
+    {
+      "path": "tests/test_camera_distance.py",
+      "mode": "metadata",
+      "local_sha256": "73e387ee8be911bba025bbdd6c028b9a6fd97530a533b8298ef41c2a636e80a2"
     },
     {
       "path": "tests/test_ss32_mv_carve.py",

@@ -12,6 +12,7 @@ mechanics, or geometry guidance are changed here.
 """
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -147,20 +148,44 @@ class Orbit3DUnifiedViewSpill:
 
 
 def _check_manifest_distance(cache_manifest, cache_session):
-    _, distance = _read_camera_metadata(cache_session)
-    for ref in cache_manifest.get("items", []):
-        # Old caches have no scalar in either ref or payload, and mean auto.
-        if "camera_distance" not in ref:
-            if distance != 0.0:
-                raise RuntimeError("Explicit camera distance missing from Unified item ref")
-            continue
-        if _validate_camera_distance(ref["camera_distance"]) != distance:
-            raise RuntimeError("Unified item ref/session camera distance mismatch")
+    """Recover a single consistent explicit radius, preserving 0 as auto."""
+    _, static = _read_camera_metadata(cache_session)
+    root = Path(cache_session["root"])
+    marker = json.loads((root / "session.json").read_text(encoding="utf-8"))
+    distance = static
+    source = "loop_static_context.json" if static else "auto"
+    for label, record in (("session.json", marker), ("manifest", cache_manifest)):
+        if "camera_distance" in record:
+            value = _validate_camera_distance(record["camera_distance"])
+            if value > 0:
+                if distance and distance != value:
+                    raise RuntimeError(f"Conflicting camera_distance: {source}={distance}, {label}={value}")
+                if not distance:
+                    distance, source = value, label
+
+    per_view = []
+    for index, ref in enumerate(cache_manifest.get("items", [])):
         _, _, fields, _ = _orbit3d_unified_item_nodes(ref)
-        node = fields.get("camera_distance")
-        if not isinstance(node, dict) or node.get("kind") != "scalar" or _validate_camera_distance(node.get("value")) != distance:
-            raise RuntimeError("Unified item payload/session camera distance mismatch")
-    return distance
+        values = []
+        if "camera_distance" in ref:
+            values.append(_validate_camera_distance(ref["camera_distance"]))
+        if "camera_distance" in fields:
+            node = fields["camera_distance"]
+            if not isinstance(node, dict) or node.get("kind") != "scalar":
+                raise RuntimeError(f"Invalid camera_distance payload at view {index}")
+            values.append(_validate_camera_distance(node.get("value")))
+        if static and len(values) != 2:
+            raise RuntimeError(f"Missing explicit camera_distance at view {index}")
+        if len(set(values)) > 1 or (static and values[0] != static):
+            raise RuntimeError(f"Unified camera_distance mismatch at view {index}: {values}, static={static}")
+        per_view.append(values[0] if values else 0.0)
+
+    if any(per_view):
+        if len(set(per_view)) != 1 or (distance and per_view[0] != distance):
+            raise RuntimeError("Inconsistent camera_distance across Unified views or session")
+        if not distance:
+            distance, source = per_view[0], "Unified items"
+    return distance, source
 
 
 class Orbit3DUnifiedCacheFinalize:
@@ -190,7 +215,6 @@ class Orbit3DUnifiedCacheFinalize:
         report, cache_manifest = result
         root = Path(cache_manifest["root"])
         if (root / _META_NAME).is_file():
-            import json
             session = json.loads((root / "session.json").read_text(encoding="utf-8"))
             _check_manifest_distance(cache_manifest, session)
         release_report, = _ReleaseCPUMemory().run(
@@ -247,8 +271,6 @@ class Orbit3DUnifiedCacheManifestLoad:
         return path
 
     def run(self, manifest_path):
-        import json
-
         path = self._resolve_manifest_path(manifest_path)
         if not path.is_file():
             raise FileNotFoundError(
@@ -411,7 +433,7 @@ class Orbit3DUnifiedCacheManifestLoad:
         return manifest, report
 
 class Orbit3DMultiViewCacheOpen:
-    """Open the validated disk-backed MultiView handles and restore scalar FOV."""
+    """Restore cached camera inputs. Zero delegates distance fitting to MultiView Config."""
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -459,9 +481,12 @@ class Orbit3DMultiViewCacheOpen:
             snapshot_persistent=False,  # Read-only open: do not duplicate archive.
         )
         fov, = _StaticLoopFOVFromSession().run(cache_session)
-        distance = _check_manifest_distance(cache_manifest, cache_session)
-        report = f"{report}; camera_distance={distance:.8f} (0 = bbox auto)"
-        print(f"[Orbit3D Cache] restored camera_distance={distance:.8f}", flush=True)
+        distance, source = _check_manifest_distance(cache_manifest, cache_session)
+        if not distance:
+            source = "auto; use MultiView Config.camera_distance for the fitted radius"
+        detail = f"camera_distance={distance:.8f}; source={source}; session={cache_session['session_id']}"
+        report = f"{report}; {detail}"
+        print(f"[Orbit3D Cache] {detail}", flush=True)
         return (
             view_cache,
             moge_cache,

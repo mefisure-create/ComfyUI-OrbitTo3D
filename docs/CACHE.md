@@ -28,3 +28,18 @@ The supplied 0.1.2 workflow selects **persistent** storage, with a `persistent_p
 - The final cleanup node is explicitly scheduled through the output dependency. If a prompt aborts or a node errors before cleanup, temporary files may remain. Inspect the session metadata and remove only abandoned run directories after verifying no workflow is using them.
 - Persistent sessions are not automatically erased by temporary cleanup. Manage their retention separately.
 - RAM limits and throughput depend on actual view resolution, batch shape and underlying models; validating a new 72/120-view configuration requires monitoring RAM/VRAM and successful postprocessing.
+
+## Camera distance
+
+Open MultiView Cache returns the scalar used as the **input** to MultiView Config.
+A positive value is an explicit camera radius. The node validates the static context
+against the per-view refs and item payloads. It also checks top-level metadata in
+session.json and the manifest. If the static scalar is absent or zero, a consistent
+positive radius stored across all views can be recovered without rewriting the cache.
+Conflicting explicit radii fail validation.
+
+In bbox_auto mode Axis BBox Canvas emits 0.0 to defer fitting until the final masks,
+FOV, mesh scale and framing settings are available. Keep Open.camera_distance wired
+to MultiView Config.distance. For previews or downstream rendering use the last
+output of MultiView Config, camera_distance. It reads the first camera radius from
+the constructed views packet, after the same pose calculation used by Pixal3D.

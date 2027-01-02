@@ -150,6 +150,23 @@ class Orbit3DLoadModel(_trellis.Trellis2LoadModel):
 
 
 class Orbit3DMultiViewConfig(_trellis.Trellis2Pixal3DMultiViewConfig):
+    # Keep process() and its two-result contract for existing Python callers.
+    FUNCTION = "configure"
+    RETURN_TYPES = ("PIXAL3D_MV_VIEWS", "IMAGE", "FLOAT")
+    RETURN_NAMES = ("pixal3d_mv_views", "preview", "camera_distance")
+    OUTPUT_TOOLTIPS = (
+        "Multiview packet used by Sparse and Shape.",
+        "Preview of the prepared views.",
+        "Effective camera radius of the first view, after framing and mask fitting.",
+    )
+
+    def configure(self, **inputs):
+        views, preview = self.process(**inputs)
+        # Use the exact value consumed by the projection code. Do not refit masks.
+        radius = float(views["camera_distance"][0, 0])
+        print(f"[Orbit3D MultiView Config] effective camera_distance={radius:.8f}", flush=True)
+        return views, preview, radius
+
     @classmethod
     def INPUT_TYPES(cls):
         base = _trellis.Trellis2Pixal3DMultiViewConfig.INPUT_TYPES()
